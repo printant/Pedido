@@ -120,13 +120,14 @@ def atualizar():
         if mensagem.strip():
             linha = colorir_python(mensagem)
 
-            if mensagem == "Completa: Juro joca":
-                linha = 'Completa: Juro <span style="color:#00FF00">joca</span>'
+            if mensagem.startswith("RESPOSTA:"):
+                resposta = html.escape(mensagem.replace("RESPOSTA:", "", 1))
+                linha = f'<span style="color:#00FF00">{resposta}</span>'
 
-            espacos = len(mensagem) - len(mensagem.lstrip(" "))
-            linha = "&nbsp;" * espacos + linha.lstrip(" ")
+                espacos = len(mensagem) - len(mensagem.lstrip(" "))
+                linha = "&nbsp;" * espacos + linha.lstrip(" ")
 
-            linhas.append(linha)
+                linhas.append(linha)
         else:
             linhas.append("&nbsp;")
 
@@ -263,9 +264,14 @@ if st.session_state.etapa == 2:
     st.rerun()
 
 
-# ETAPA 4 — PERGUNTA FINAL
-def verificar_pedido():
+# ETAPA 4 — PERGUNTA FINALdef verificar_pedido():
+
     resposta = st.session_state.resposta.strip().lower()
+
+    # Guardar a resposta no terminal a verde
+    st.session_state.mensagens.append(
+        f"RESPOSTA:{resposta}"
+    )
 
     if resposta == "sim":
         st.session_state.etapa = 4
