@@ -266,27 +266,19 @@ def verificar_pedido():
     resposta = st.session_state.resposta.strip().lower()
 
     if resposta == "sim":
-
-        st.session_state.mensagens.append(
-            "\nÉ OFICIAL!\n"
-        )
-
         st.session_state.etapa = 4
 
     elif resposta == "não":
-
         st.session_state.mensagens.append(
-            "O meu coração fica apertado.️.."
+            "O meu coração fica apertado..."
         )
 
     else:
-
         st.session_state.mensagens.append(
             "Resposta inválida"
         )
 
     st.session_state.resposta = ""
-
 
 atualizar()
 
@@ -305,10 +297,16 @@ if st.session_state.etapa == 3:
 # ETAPA 5 — RESPOSTA FINAL
 if st.session_state.etapa == 4:
 
-    atualizar()
+    escrever("\nA processar resposta...", 1.5)
+    escrever("Relacionamento atualizado com sucesso.", 1.5)
+    escrever("Novo estado: NAMORADOS!", 2)
 
     st.markdown("""
-    <div style="text-align:center; font-size:35px;
-                color:#ff8fab; padding:20px;">
+    <div style="text-align:center; padding:25px;">
+        <h1 style="color:#ff8fab;"></h1>
+        <h3 style="color:white;">
+        </h3>
+        <p style="color:#ff8fab;">
+        </p>
     </div>
     """, unsafe_allow_html=True)
