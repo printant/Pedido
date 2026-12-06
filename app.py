@@ -257,28 +257,18 @@ atualizar()
 if st.session_state.etapa == 1:
 
     st.markdown(
-        '<p style="color:white; font-family:monospace; '
-        'font-size:17px;">Completa: Juro</p>',
+        '<p style="color:#00FF00; font-family:monospace; '
+        'font-size:16px;">&gt;</p>',
         unsafe_allow_html=True
     )
 
-    col1, col2 = st.columns([0.035, 0.965], gap="small")
-
-    with col1:
-        st.markdown(
-            '<p style="color:#00FF00; font-family:monospace; '
-            'font-size:16px; margin-top:5px;">-&gt;</p>',
-            unsafe_allow_html=True
-        )
-
-    with col2:
-        st.text_input(
-            "Resposta",
-            key="identidade",
-            on_change=verificar_identidade,
-            placeholder="",
-            label_visibility="collapsed"
-        )
+    st.text_input(
+        "Resposta",
+        key="identidade",
+        on_change=verificar_identidade,
+        placeholder="",
+        label_visibility="collapsed"
+    )
         
 
 # DEPOIS DE ACERTAR A PALAVRA SECRETA
@@ -328,23 +318,19 @@ atualizar()
 # CAMPO DA PERGUNTA FINAL
 if st.session_state.etapa == 3:
 
-    col1, col2 = st.columns([0.035, 0.965], gap="small")
+    st.markdown(
+        '<p style="color:#00FF00; font-family:monospace; '
+        'font-size:16px;">&gt;</p>',
+        unsafe_allow_html=True
+    )
 
-    with col1:
-        st.markdown(
-            '<p style="color:#00FF00; font-family:monospace; '
-            'font-size:16px; margin-top:5px;">-&gt;</p>',
-            unsafe_allow_html=True
-        )
-
-    with col2:
-        st.text_input(
-            "Resposta",
-            key="resposta",
-            on_change=verificar_pedido,
-            placeholder="",
-            label_visibility="collapsed"
-        )
+    st.text_input(
+        "Resposta",
+        key="resposta",
+        on_change=verificar_pedido,
+        placeholder="",
+        label_visibility="collapsed"
+    )
 
 # ETAPA 5 — RESPOSTA FINAL
 if st.session_state.etapa == 4:
