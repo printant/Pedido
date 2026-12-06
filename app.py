@@ -74,10 +74,11 @@ def verificar_identidade():
     resposta = st.session_state.identidade.strip().lower()
 
     if resposta == "joca":
-        st.session_state.mensagens.append(
-            "\nA analisar relacionamento..."
-        )
-        st.session_state.etapa = 2
+    st.session_state.mensagens.append(
+        "\nA analisar relacionamento..."
+    )
+    st.session_state.etapa = 2
+    area_identidade.empty()
     else:
         st.session_state.mensagens.append("Tenta outra vez\n")
 
@@ -86,18 +87,21 @@ def verificar_identidade():
 atualizar()
 
 if st.session_state.etapa == 1:
-    st.markdown(
-        '<p style="color:white; font-family:monospace; font-size:17px;">Completa: Juro</p>',
-        unsafe_allow_html=True
-    )
+    area_identidade = st.container()
 
-    st.text_input(
-        "Resposta",
-        key="identidade",
-        on_change=verificar_identidade,
-        placeholder="Escreve aqui e carrega Enter",
-        label_visibility="collapsed"
-    )
+    with area_identidade:
+        st.markdown(
+            '<p style="color:white; font-family:monospace; font-size:17px;">Completa: Juro</p>',
+            unsafe_allow_html=True
+        )
+
+        st.text_input(
+            "Resposta",
+            key="identidade",
+            on_change=verificar_identidade,
+            placeholder="Escreve e carrega Enter",
+            label_visibility="collapsed"
+        )
 
 # ETAPA 3 — Código Python
 codigo = [
