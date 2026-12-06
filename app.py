@@ -199,18 +199,13 @@ if st.session_state.etapa == 0:
 
 # ETAPA 2 — PALAVRA SECRETA
 def verificar_identidade():
+
     resposta = st.session_state.identidade.strip().lower()
 
     if resposta == "joca":
-        st.session_state.mensagens.append(
-            "\nA analisar relacionamento..."
-        )
         st.session_state.etapa = 2
-
     else:
-        st.session_state.mensagens.append(
-            "Tenta outra vez\n"
-        )
+        st.session_state.mensagens.append("Tenta outra vez\n")
 
     st.session_state.identidade = ""
 
@@ -254,29 +249,31 @@ codigo = [
 # MOSTRAR TERMINAL E CAMPO DE IDENTIDADE
 if st.session_state.etapa == 1:
 
-    st.markdown(
-        '<p style="color:white; font-family:monospace; '
-        'font-size:17px;">Completa: Juro</p>',
-        unsafe_allow_html=True
-    )
+    with entrada.container():
 
-    col1, col2 = st.columns([0.04, 0.96], gap="small")
-
-    with col1:
         st.markdown(
-            '<p style="color:#00FF00; font-family:monospace; '
-            'font-size:16px; margin-top:5px;">&gt;</p>',
+            '<p style="color:white; font-family:monospace; '
+            'font-size:17px;">Completa: Juro</p>',
             unsafe_allow_html=True
         )
 
-    with col2:
-        st.text_input(
-            "Resposta",
-            key="identidade",
-            on_change=verificar_identidade,
-            placeholder="",
-            label_visibility="collapsed"
-        )
+        col1, col2 = st.columns([0.04, 0.96], gap="small")
+
+        with col1:
+            st.markdown(
+                '<p style="color:#00FF00; font-family:monospace; '
+                'font-size:16px;">&gt;</p>',
+                unsafe_allow_html=True
+            )
+
+        with col2:
+            st.text_input(
+                "Resposta",
+                key="identidade",
+                on_change=verificar_identidade,
+                placeholder="",
+                label_visibility="collapsed"
+            )
         
 # DEPOIS DE ACERTAR A PALAVRA SECRETA
 
@@ -285,17 +282,6 @@ if st.session_state.etapa == 2:
     entrada.empty()
 
     st.session_state.etapa = -1
-
-    atualizar()
-
-    time.sleep(1)
-
-    for linha in codigo:
-        st.session_state.mensagens.append(linha)
-        atualizar()
-        time.sleep(1.5)
-
-    st.session_state.etapa = 3
 
     st.rerun()
 
