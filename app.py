@@ -140,7 +140,9 @@ if st.session_state.etapa == 0:
     st.session_state.etapa = -1
 
     escrever("\nA iniciar o sistema...", 5)
+    
     escrever("", 0)
+
     escrever("A procurar...", 5)
 
     escrever(
