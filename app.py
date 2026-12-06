@@ -29,31 +29,43 @@ st.markdown("""
     border-radius: 6px;
 }
 
-.stTextInput input {
+/* Remover completamente a caixa do campo de resposta */
+.stTextInput,
+.stTextInput > div,
+.stTextInput > div > div,
+.stTextInput div[data-baseweb="input"] {
     background: transparent !important;
-    color: #FFFFFF !important;
     border: none !important;
-    border-radius: 0 !important;
     box-shadow: none !important;
     outline: none !important;
-    caret-color: #00FF00;
+}
+
+/* Texto escrito */
+.stTextInput input {
+    background: transparent !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    border-radius: 0 !important;
     font-family: monospace !important;
     font-size: 16px !important;
     padding-left: 0 !important;
+    caret-color: #00FF00 !important;
 }
 
-.stTextInput input:focus {
+/* Quando selecionado */
+.stTextInput input:focus,
+.stTextInput input:active {
+    background: transparent !important;
     border: none !important;
     box-shadow: none !important;
 }
 
-.stTextInput label {
-    color: white !important;
-}
-
+/* Texto de indicação */
 .stTextInput input::placeholder {
     color: #00FF00 !important;
-    opacity: 1;
+    opacity: 1 !important;
 }
 </style>
 """, unsafe_allow_html=True)
