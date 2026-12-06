@@ -28,19 +28,19 @@ st.markdown("""
     padding: 12px;
     border-radius: 6px;
 }
-.terminal-input {
-    background: transparent;
-    border: none;
-    outline: none;
-    color: #00FF00;
-    font-family: monospace;
-    font-size: 16px;
-    width: 100px;
-    padding: 0;
-    caret-color: #00FF00;
+
+/* CAMPO DE IDENTIDADE SEM CAIXA */
+.st-key-identidade {
+    margin-top: -12px;
 }
-/* Caixa original de resposta */
-.stTextInput input {
+
+.st-key-identidade div[data-baseweb="input"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.st-key-identidade input {
     background: transparent !important;
     color: #00FF00 !important;
     border: none !important;
@@ -48,17 +48,31 @@ st.markdown("""
     outline: none !important;
     font-family: monospace !important;
     font-size: 16px !important;
-    caret-color: #00FF00 !important;
     padding-left: 0 !important;
+    caret-color: #00FF00 !important;
+}
+
+.st-key-identidade input:focus {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* CAIXA DA PERGUNTA FINAL */
+.st-key-resposta input {
+    background: #111111 !important;
+    color: white !important;
+    border: 1px solid #777777 !important;
+    caret-color: #00FF00 !important;
+    font-family: monospace !important;
+}
+
+.st-key-resposta input::placeholder {
+    color: #00FF00 !important;
+    opacity: 1 !important;
 }
 
 .stTextInput label {
     color: white !important;
-}
-
-.stTextInput input::placeholder {
-    color: #00FF00 !important;
-    opacity: 1 !important;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -162,28 +176,35 @@ if st.session_state.etapa == 0:
 
     escrever("\nA iniciar o sistema...", 5)
     escrever("\nA procurar...", 5)
+
     escrever(
         "\nPessoa encontrada: Édi de Ari Alves Figueiras", 2
     )
+
     escrever(
         "\nO sistema exige uma confirmação de identidade.\n", 2
     )
+
     st.session_state.etapa = 1
 
 
 # ETAPA 2 — PALAVRA SECRETA
 def verificar_identidade():
+
     resposta = st.session_state.identidade.strip().lower()
 
     if resposta == "joca":
+
         st.session_state.mensagens.append(
             "\nA analisar relacionamento..."
         )
+
         st.session_state.etapa = 2
 
     else:
+
         st.session_state.mensagens.append(
-            "Tenta outra vez\n"
+            "Tenta outra vez"
         )
 
     st.session_state.identidade = ""
@@ -226,33 +247,39 @@ codigo = [
 ]
 
 
-# MOSTRAR TERMINAL E CAMPO DE IDENTIDADE
+# MOSTRAR TERMINAL
+atualizar()
+
+
+# CAMPO DE IDENTIDADE — MESMA LINHA
 if st.session_state.etapa == 1:
 
-    st.components.v1.html("""
-    <div style="
-        background: black;
-        color: white;
-        font-family: monospace;
-        font-size: 16px;
-        display: flex;
-        align-items: center;
-    ">
-        <span>Completa: Juro&nbsp;</span>
-        <input id="joca" autofocus
-            style="
-                background: transparent;
-                border: none;
-                outline: none;
-                color: #00FF00;
-                font-family: monospace;
-                font-size: 16px;
-                width: 100px;
-                padding: 0;
-            "
-        />
-    </div>
-    """, height=35)
+    with entrada.container():
+
+        col1, col2 = st.columns([0.34, 0.66], gap="small")
+
+        with col1:
+            st.markdown(
+                """
+                <p style="
+                    color: white;
+                    font-family: monospace;
+                    font-size: 16px;
+                    white-space: nowrap;
+                    margin-top: 12px;
+                ">Completa: Juro</p>
+                """,
+                unsafe_allow_html=True
+            )
+
+        with col2:
+            st.text_input(
+                "Resposta",
+                key="identidade",
+                on_change=verificar_identidade,
+                placeholder="",
+                label_visibility="collapsed"
+            )
 
 
 # DEPOIS DE ACERTAR A PALAVRA SECRETA
@@ -263,6 +290,7 @@ if st.session_state.etapa == 2:
     st.session_state.etapa = -1
 
     atualizar()
+
     time.sleep(1)
 
     for linha in codigo:
@@ -271,22 +299,27 @@ if st.session_state.etapa == 2:
         time.sleep(1.5)
 
     st.session_state.etapa = 3
+
     st.rerun()
 
 
 # ETAPA 4 — PERGUNTA FINAL
 def verificar_pedido():
+
     resposta = st.session_state.resposta.strip().lower()
 
     if resposta == "sim":
+
         st.session_state.etapa = 4
 
     elif resposta == "não":
+
         st.session_state.mensagens.append(
             "O meu coração fica apertado..."
         )
 
     else:
+
         st.session_state.mensagens.append(
             "Resposta inválida"
         )
@@ -313,12 +346,18 @@ if st.session_state.etapa == 3:
 if st.session_state.etapa == 4:
 
     escrever("\nA processar resposta...", 1.5)
-    escrever("Relacionamento atualizado com sucesso.", 1.5)
-    escrever("Estado atual: NAMORADOS!", 2)
+
+    escrever(
+        "Relacionamento atualizado com sucesso.", 1.5
+    )
+
+    escrever(
+        "Estado atual: NAMORADOS!", 2
+    )
 
     st.markdown("""
     <div style="text-align:center; padding:25px;">
-        <h1 style="color:#ff8fab;"></h1>
+        <h1 style="color:#ff8fab;">❤️</h1>
         <h3 style="color:white;">É OFICIAL!</h3>
         <p style="color:#ff8fab;">
         </p>
