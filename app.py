@@ -276,9 +276,9 @@ def verificar_pedido():
     )
 
     if resposta.lower() == "sim":
-        st.session_state.mensagens.append("")
         st.session_state.etapa = 4
-
+        st.rerun()
+    
     elif resposta.lower() == "não":
         st.session_state.mensagens.append(
             "O meu coração fica apertado...\n"
