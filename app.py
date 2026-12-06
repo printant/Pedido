@@ -28,54 +28,20 @@ st.markdown("""
     padding: 12px;
     border-radius: 6px;
 }
-/* Alinhar o prompt e o campo de escrita */
-.prompt-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-}
 
-.prompt-arrow {
-    color: #00FF00;
-    font-family: monospace;
-    font-size: 16px;
-    white-space: pre;
-}
-/* Remover completamente a caixa do campo de resposta */
-.stTextInput,
-.stTextInput > div,
-.stTextInput > div > div,
-.stTextInput div[data-baseweb="input"] {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    outline: none !important;
-}
-
-/* Texto escrito */
+/* Caixa original de resposta */
 .stTextInput input {
-    background: transparent !important;
+    background: #111111 !important;
     color: white !important;
-    border: none !important;
-    box-shadow: none !important;
-    outline: none !important;
-    border-radius: 0 !important;
-    font-family: monospace !important;
-    font-size: 16px !important;
-    padding-left: 0 !important;
+    border: 1px solid #777777 !important;
     caret-color: #00FF00 !important;
+    font-family: monospace !important;
 }
 
-/* Quando selecionado */
-.stTextInput input:focus,
-.stTextInput input:active {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
+.stTextInput label {
+    color: white !important;
 }
 
-/* Texto de indicação */
 .stTextInput input::placeholder {
     color: #00FF00 !important;
     opacity: 1 !important;
@@ -98,7 +64,6 @@ entrada = st.empty()
 def colorir_python(linha):
     escaped = html.escape(linha)
 
-    # Guardar strings antes de colorir outras palavras
     strings = []
 
     def guardar_string(match):
@@ -111,28 +76,28 @@ def colorir_python(linha):
         escaped
     )
 
-    # Palavras reservadas - roxo
+    # Palavras reservadas
     escaped = re.sub(
         r'\b(import|from|while|if|else|elif|break|in|and|or|not)\b',
         r'<span style="color:#C586C0">\1</span>',
         escaped
     )
 
-    # Valores especiais - azul
+    # Valores especiais
     escaped = re.sub(
         r'\b(True|False|None)\b',
         r'<span style="color:#569CD6">\1</span>',
         escaped
     )
 
-    # Funções - amarelo
+    # Funções
     escaped = re.sub(
         r'\b(print|input|sleep|strip|lower)\b',
         r'<span style="color:#DCDCAA">\1</span>',
         escaped
     )
 
-    # Recuperar strings - laranja
+    # Recuperar strings
     for i, string in enumerate(strings):
         string_colorida = string.replace(
             r'\n',
@@ -155,9 +120,7 @@ def atualizar():
         if mensagem.strip():
             linha = colorir_python(mensagem)
 
-            # Preservar a indentação
             espacos = len(mensagem) - len(mensagem.lstrip(" "))
-
             linha = "&nbsp;" * espacos + linha.lstrip(" ")
 
             linhas.append(linha)
@@ -171,6 +134,7 @@ def atualizar():
         unsafe_allow_html=True
     )
 
+
 def escrever(texto, espera=0):
     time.sleep(espera)
     st.session_state.mensagens.append(texto)
@@ -183,7 +147,6 @@ if st.session_state.etapa == 0:
     st.session_state.etapa = -1
 
     escrever("\nA iniciar o sistema...", 5)
-
     escrever("\nA procurar...", 5)
 
     escrever(
@@ -199,18 +162,23 @@ if st.session_state.etapa == 0:
 
 # ETAPA 2 — PALAVRA SECRETA
 def verificar_identidade():
-
     resposta = st.session_state.identidade.strip().lower()
 
     if resposta == "joca":
+        st.session_state.mensagens.append(
+            "\nA analisar relacionamento..."
+        )
         st.session_state.etapa = 2
+
     else:
-        st.session_state.mensagens.append("Tenta outra vez\n")
+        st.session_state.mensagens.append(
+            "Tenta outra vez\n"
+        )
 
     st.session_state.identidade = ""
 
-# ETAPA 3 — CÓDIGO PYTHON
 
+# ETAPA 3 — CÓDIGO PYTHON
 codigo = [
     'time.sleep(2)',
     '',
@@ -240,15 +208,17 @@ codigo = [
     '        break',
     '',
     '    elif pedido == "não":',
-    '        print("\\nO meu coração fica apertado.️..\\n")',
+    '        print("\\nO meu coração fica apertado...\\n")',
     '',
     '    else:',
     '        print("\\nResposta inválida\\n")'
 ]
 
-# MOSTRAR TERMINAL E CAMPO DE IDENTIDADE
-if st.session_state.etapa == 1:
 
+# MOSTRAR TERMINAL E CAMPO DE IDENTIDADE
+atualizar()
+
+if st.session_state.etapa == 1:
     with entrada.container():
 
         st.markdown(
@@ -257,38 +227,36 @@ if st.session_state.etapa == 1:
             unsafe_allow_html=True
         )
 
-        col1, col2 = st.columns([0.04, 0.96], gap="small")
+        st.text_input(
+            "Resposta",
+            key="identidade",
+            on_change=verificar_identidade,
+            placeholder="Escreve aqui e carrega Enter",
+            label_visibility="collapsed"
+        )
 
-        with col1:
-            st.markdown(
-                '<p style="color:#00FF00; font-family:monospace; '
-                'font-size:16px;">&gt;</p>',
-                unsafe_allow_html=True
-            )
 
-        with col2:
-            st.text_input(
-                "Resposta",
-                key="identidade",
-                on_change=verificar_identidade,
-                placeholder="",
-                label_visibility="collapsed"
-            )
-        
 # DEPOIS DE ACERTAR A PALAVRA SECRETA
-
 if st.session_state.etapa == 2:
 
     entrada.empty()
 
     st.session_state.etapa = -1
 
+    atualizar()
+    time.sleep(1)
+
+    for linha in codigo:
+        st.session_state.mensagens.append(linha)
+        atualizar()
+        time.sleep(1.5)
+
+    st.session_state.etapa = 3
     st.rerun()
 
 
 # ETAPA 4 — PERGUNTA FINAL
 def verificar_pedido():
-
     resposta = st.session_state.resposta.strip().lower()
 
     if resposta == "sim":
@@ -306,30 +274,21 @@ def verificar_pedido():
 
     st.session_state.resposta = ""
 
+
 atualizar()
 
 
 # CAMPO DA PERGUNTA FINAL
-
 if st.session_state.etapa == 3:
 
-    col1, col2 = st.columns([0.04, 0.96], gap="small")
+    st.text_input(
+        "Resposta",
+        key="resposta",
+        on_change=verificar_pedido,
+        placeholder="Escreve aqui e carrega Enter",
+        label_visibility="collapsed"
+    )
 
-    with col1:
-        st.markdown(
-            '<p style="color:#00FF00; font-family:monospace; '
-            'font-size:16px; margin-top:5px;">&gt;</p>',
-            unsafe_allow_html=True
-        )
-
-    with col2:
-        st.text_input(
-            "Resposta",
-            key="resposta",
-            on_change=verificar_pedido,
-            placeholder="",
-            label_visibility="collapsed"
-        )
 
 # ETAPA 5 — RESPOSTA FINAL
 if st.session_state.etapa == 4:
@@ -340,10 +299,10 @@ if st.session_state.etapa == 4:
 
     st.markdown("""
     <div style="text-align:center; padding:25px;">
-        <h1 style="color:#ff8fab;"></h1>
-        <h3 style="color:white;">
-        </h3>
+        <h1 style="color:#ff8fab;">❤️</h1>
+        <h3 style="color:white;">É oficial!</h3>
         <p style="color:#ff8fab;">
+            A tua bebé é a mulher mais feliz do mundo!
         </p>
     </div>
     """, unsafe_allow_html=True)
