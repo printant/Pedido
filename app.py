@@ -1,3 +1,4 @@
+
 import streamlit as st
 import time
 import html
@@ -33,7 +34,7 @@ st.markdown("""
 if "etapa" not in st.session_state:
     st.session_state.etapa = 0
     st.session_state.mensagens = []
-    st.session_state.codigo_index = 0
+    st.session_state.iniciado = False
 
 terminal = st.empty()
 
@@ -60,39 +61,37 @@ if st.session_state.etapa == 0:
 
     st.session_state.etapa = 1
 
-atualizar()
-
 # ETAPA 2 — Palavra secreta
 def verificar_identidade():
     resposta = st.session_state.identidade.strip().lower()
 
     if resposta == "joca":
-        st.session_state.etapa = 2
         st.session_state.mensagens.append(
             "\nA analisar relacionamento..."
         )
+        st.session_state.etapa = 2
     else:
         st.session_state.mensagens.append("Tenta outra vez\n")
 
     st.session_state.identidade = ""
 
-st.markdown(
-    '<p style="color:white; font-family:monospace; font-size:17px;">Completa: Juro</p>',
-    unsafe_allow_html=True
-)
+atualizar()
 
-st.text_input(
-    "Resposta",
-    key="identidade",
-    on_change=verificar_identidade,
-    placeholder="Escreve aqui e carrega Enter",
-    label_visibility="collapsed"
-)
-elif st.session_state.etapa == 2:
-    st.empty()
+if st.session_state.etapa == 1:
+    st.markdown(
+        '<p style="color:white; font-family:monospace; font-size:17px;">Completa: Juro</p>',
+        unsafe_allow_html=True
+    )
 
+    st.text_input(
+        "Resposta",
+        key="identidade",
+        on_change=verificar_identidade,
+        placeholder="Escreve aqui e carrega Enter",
+        label_visibility="collapsed"
+    )
 
-# ETAPA 3 — Revelação do código
+# ETAPA 3 — Código Python
 codigo = [
     'time.sleep(2)',
     '',
@@ -127,6 +126,7 @@ codigo = [
 
 if st.session_state.etapa == 2:
     st.session_state.etapa = -1
+    atualizar()
     time.sleep(1)
 
     for linha in codigo:
@@ -144,6 +144,7 @@ def verificar_pedido():
         st.session_state.mensagens.append(
             "\nA tua bebé é a mulher mais feliz do mundo!\n"
         )
+        st.session_state.etapa = 4
 
     elif resposta == "não":
         st.session_state.mensagens.append(
@@ -163,3 +164,11 @@ if st.session_state.etapa == 3:
         on_change=verificar_pedido,
         placeholder="Escreve aqui e carrega Enter"
     )
+
+if st.session_state.etapa == 4:
+    st.markdown("""
+    <div style="text-align:center; font-size:35px;
+                color:#ff8fab; padding:20px;">
+        ❤️
+    </div>
+    """, unsafe_allow_html=True)
