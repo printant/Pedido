@@ -299,10 +299,9 @@ if st.session_state.etapa == 4:
 
     st.markdown("""
     <div style="text-align:center; padding:25px;">
-        <h1 style="color:#ff8fab;">❤️</h1>
-        <h3 style="color:white;">É oficial!</h3>
+        <h1 style="color:#ff8fab;"></h1>
+        <h3 style="color:white;">É OFICIAL!</h3>
         <p style="color:#ff8fab;">
-            A tua bebé é a mulher mais feliz do mundo!
         </p>
     </div>
     """, unsafe_allow_html=True)
