@@ -267,7 +267,6 @@ if st.session_state.etapa == 2:
 
 # ETAPA 4 — PERGUNTA FINAL
 def verificar_pedido():
-
     resposta = st.session_state.resposta.strip()
 
     # Mostrar sempre o que foi escrito a verde
@@ -275,22 +274,18 @@ def verificar_pedido():
         "__INPUT__:" + resposta
     )
 
-    if resposta.lower() == "sim":
-
+    if resposta.lower() == "\nsim":
         st.session_state.etapa = 4
 
     elif resposta.lower() == "não":
-
         st.session_state.mensagens.append(
             "O meu coração fica apertado..."
         )
 
     else:
-
         st.session_state.mensagens.append(
             "Resposta inválida\n"
         )
-
     st.session_state.resposta = ""
 
 
@@ -320,7 +315,7 @@ if st.session_state.etapa == 4 and not st.session_state.finalizado:
     escrever("Estado atual: NAMORADOS!", 2)
 
     st.markdown("""
-    <div style="text-align:center; padding:25px;">
+    <div style="text-align:center; padding:15px;">
         <h1 style="color:#ff8fab;"></h1>
         <h3 style="color:white;">É OFICIAL!</h3>
         <p style="color:#ff8fab;">
