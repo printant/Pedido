@@ -4,7 +4,6 @@ import html
 
 st.set_page_config(
     page_title="Sistema de investigação",
-    page_icon="❤️",
     layout="centered"
 )
 
@@ -136,7 +135,6 @@ def verificar_pedido():
         st.session_state.mensagens.append(
             "\nA tua bebé é a mulher mais feliz do mundo!\n"
         )
-        st.session_state.etapa = 4
 
     elif resposta == "não":
         st.session_state.mensagens.append(
@@ -156,11 +154,3 @@ if st.session_state.etapa == 3:
         on_change=verificar_pedido,
         placeholder="Escreve aqui e carrega Enter"
     )
-
-if st.session_state.etapa == 4:
-    st.markdown("""
-    <div style="text-align:center; font-size:35px;
-                color:#ff8fab; padding:20px;">
-        ❤️
-    </div>
-    """, unsafe_allow_html=True)
