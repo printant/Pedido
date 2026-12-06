@@ -123,7 +123,7 @@ if st.session_state.etapa == 2:
     for linha in codigo:
         st.session_state.mensagens.append(linha)
         atualizar()
-        time.sleep(0.35)
+        time.sleep(1.5)
 
     st.session_state.etapa = 3
 
