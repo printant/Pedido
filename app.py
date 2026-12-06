@@ -292,7 +292,7 @@ if st.session_state.etapa == 4:
 
     escrever("\nA processar resposta...", 1.5)
     escrever("Relacionamento atualizado com sucesso.", 1.5)
-    escrever("Novo estado: NAMORADOS!", 2)
+    escrever("Estado atual: NAMORADOS!", 2)
 
     st.markdown("""
     <div style="text-align:center; padding:25px;">
