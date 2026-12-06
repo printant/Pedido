@@ -30,10 +30,21 @@ st.markdown("""
 }
 
 .stTextInput input {
-    background: #000000;
-    color: white !important;
-    border: 1px solid #777777;
+    background: transparent !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
     caret-color: #00FF00;
+    font-family: monospace !important;
+    font-size: 16px !important;
+    padding-left: 0 !important;
+}
+
+.stTextInput input:focus {
+    border: none !important;
+    box-shadow: none !important;
 }
 
 .stTextInput label {
