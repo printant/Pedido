@@ -86,8 +86,6 @@ if st.session_state.etapa == 1:
 elif st.session_state.etapa == 2:
     st.empty()
 
-st.session_state.etapa = -1
-atualizar()
 
 # ETAPA 3 — Revelação do código
 codigo = [
