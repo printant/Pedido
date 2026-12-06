@@ -133,7 +133,7 @@ if st.session_state.etapa == 1:
             "Resposta",
             key="identidade",
             on_change=verificar_identidade,
-            placeholder="Escreve e carrega Enter",
+            placeholder="Escreve aqui e carrega Enter",
             label_visibility="collapsed"
         )
 
@@ -178,7 +178,7 @@ if st.session_state.etapa == 3:
         "Resposta",
         key="resposta",
         on_change=verificar_pedido,
-        placeholder="Escreve e carrega Enter"
+        placeholder="Escreve aqui e carrega Enter"
     )
 
 if st.session_state.etapa == 4:
@@ -186,6 +186,5 @@ if st.session_state.etapa == 4:
     st.markdown("""
     <div style="text-align:center; font-size:35px;
                 color:#ff8fab; padding:20px;">
-        ❤️
     </div>
     """, unsafe_allow_html=True)
