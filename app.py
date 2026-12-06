@@ -230,19 +230,21 @@ atualizar()
 
 if st.session_state.etapa == 1:
 
-    st.markdown(
-        '<p style="color:white; font-family:monospace;">'
-        'Completa: Juro</p>',
-        unsafe_allow_html=True
-    )
+    with entrada.container():
 
-    st.text_input(
-        "Resposta",
-        key="identidade",
-        on_change=verificar_identidade,
-        placeholder="Escreve aqui e carrega Enter",
-        label_visibility="collapsed"
-    )
+        st.markdown(
+            '<p style="color:white; font-family:monospace;">'
+            'Completa: Juro</p>',
+            unsafe_allow_html=True
+        )
+
+        st.text_input(
+            "Resposta",
+            key="identidade",
+            on_change=verificar_identidade,
+            placeholder="Escreve aqui e carrega Enter",
+            label_visibility="collapsed"
+        )
 
 
 # DEPOIS DE ACERTAR JOCA
@@ -312,11 +314,13 @@ if st.session_state.etapa == 4 and not st.session_state.finalizado:
     escrever("Relacionamento atualizado com sucesso.", 1.5)
     escrever("Estado atual: NAMORADOS!", 1.5)
 
-st.markdown("""
-    <div style="text-align:center; padding:5px;">
-        <h1 style="color:#ff8fab;"></h1>
-        <h3 style="color:white;">É OFICIAL!</h3>
-        <p style="font-weight:bold;">
-        </p>
+    st.markdown("""
+    <div style="text-align:center; padding:0; margin:0;">
+        <p style="
+            color:white;
+            font-size:18px;
+            font-weight:bold;
+            margin:0;
+        ">É OFICIAL!</p>
     </div>
     """, unsafe_allow_html=True)
