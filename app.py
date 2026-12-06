@@ -235,7 +235,7 @@ def verificar_pedido():
 
     if resposta == "sim":
         st.session_state.mensagens.append(
-            "\\nÉ oficial!\n"
+            "\\nÉ oficial!\\n"
         )
         st.session_state.etapa = 4
 
