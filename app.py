@@ -132,6 +132,7 @@ def atualizar():
 def escrever(texto, espera=0):
     time.sleep(espera)
     st.session_state.mensagens.append(texto)
+    st.session_state.mensagens.append("")
     atualizar()
 
 
