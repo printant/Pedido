@@ -197,7 +197,8 @@ if st.session_state.etapa == 0:
     st.session_state.etapa = 1
 
 
-# ETAPA 2 — PALAVRA SECRETAdef verificar_identidade():
+# ETAPA 2 — PALAVRA SECRETA
+def verificar_identidade():
     resposta = st.session_state.identidade.strip().lower()
 
     if resposta == "joca":
@@ -278,12 +279,13 @@ if st.session_state.etapa == 1:
         )
         
 # DEPOIS DE ACERTAR A PALAVRA SECRETA
+
 if st.session_state.etapa == 2:
 
     entrada.empty()
 
     st.session_state.etapa = -1
-    st.rerun()
+
     atualizar()
 
     time.sleep(1)
@@ -322,21 +324,26 @@ atualizar()
 
 
 # CAMPO DA PERGUNTA FINAL
+
 if st.session_state.etapa == 3:
 
-    st.markdown(
-        '<p style="color:#00FF00; font-family:monospace; '
-        'font-size:16px;">&gt;</p>',
-        unsafe_allow_html=True
-    )
+    col1, col2 = st.columns([0.04, 0.96], gap="small")
 
-    st.text_input(
-        "Resposta",
-        key="resposta",
-        on_change=verificar_pedido,
-        placeholder="",
-        label_visibility="collapsed"
-    )
+    with col1:
+        st.markdown(
+            '<p style="color:#00FF00; font-family:monospace; '
+            'font-size:16px; margin-top:5px;">&gt;</p>',
+            unsafe_allow_html=True
+        )
+
+    with col2:
+        st.text_input(
+            "Resposta",
+            key="resposta",
+            on_change=verificar_pedido,
+            placeholder="",
+            label_visibility="collapsed"
+        )
 
 # ETAPA 5 — RESPOSTA FINAL
 if st.session_state.etapa == 4:
