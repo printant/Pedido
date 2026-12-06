@@ -18,26 +18,22 @@ st.markdown("""
     background: #000000;
     color: #ffffff;
     font-family: monospace;
-    font-size: 17px;
-    line-height: 1.8;
+    font-size: 16px;
+    line-height: 1.7;
     white-space: pre-wrap;
-    padding: 15px 5px;
 }
 .stTextInput input {
     background: #111111;
     color: white;
     border: 1px solid #777777;
 }
-label {
-    color: white !important;
-}
 </style>
 """, unsafe_allow_html=True)
 
-# Inicialização
 if "etapa" not in st.session_state:
     st.session_state.etapa = 0
     st.session_state.mensagens = []
+    st.session_state.codigo_index = 0
 
 terminal = st.empty()
 
@@ -48,12 +44,12 @@ def atualizar():
         unsafe_allow_html=True
     )
 
-def escrever(mensagem, espera=0):
+def escrever(texto, espera=0):
     time.sleep(espera)
-    st.session_state.mensagens.append(mensagem)
+    st.session_state.mensagens.append(texto)
     atualizar()
 
-# Início do sistema
+# ETAPA 1 — Introdução
 if st.session_state.etapa == 0:
     st.session_state.etapa = -1
 
@@ -64,13 +60,13 @@ if st.session_state.etapa == 0:
 
     st.session_state.etapa = 1
 
-# Verificação da identidade
+atualizar()
 
+# ETAPA 2 — Palavra secreta
 def verificar_identidade():
     resposta = st.session_state.identidade.strip().lower()
 
     if resposta == "joca":
-        time.sleep(1)
         st.session_state.mensagens.append(
             "\nA analisar relacionamento..."
         )
@@ -80,27 +76,59 @@ def verificar_identidade():
 
     st.session_state.identidade = ""
 
+if st.session_state.etapa == 1:
+    st.text_input(
+        "Completa: Juro",
+        key="identidade",
+        on_change=verificar_identidade,
+        placeholder="Escreve aqui e carrega Enter"
+    )
 
-# Continuação do sistema
+# ETAPA 3 — Revelação do código
+codigo = [
+    'time.sleep(2)',
+    '',
+    'print("\\nEstado atual: Existem assuntos por resolver.")',
+    'time.sleep(2)',
+    '',
+    'print("\\nA iniciar protocolo de renovação...")',
+    'time.sleep(2)',
+    '',
+    'print("\\nAVISO: Foi detetado um sentimento impossível de apagar.")',
+    'time.sleep(3)',
+    '',
+    'print("\\nPor isso, meu amor...")',
+    'time.sleep(2)',
+    '',
+    'print("\\nDesta vez, o QR Code é meu.")',
+    'time.sleep(2)',
+    '',
+    'print("\\nE o pedido também.")',
+    'time.sleep(3)',
+    '',
+    'while True:',
+    '    pedido = input("\\nQueres namorar comigo?\\n").strip().lower()',
+    '    if pedido == "sim":',
+    '        print("\\nA tua bebé é a mulher mais feliz do mundo!\\n")',
+    '        break',
+    '    elif pedido == "não":',
+    '        print("O meu coração ficará à tua espera.️..")',
+    '    else:',
+    '        print("Resposta inválida")'
+]
+
 if st.session_state.etapa == 2:
     st.session_state.etapa = -1
+    time.sleep(1)
 
-    escrever(
-        "\nEstado atual: Existem assuntos por resolver.", 2
-    )
-    escrever(
-        "\nA iniciar protocolo de renovação...", 2
-    )
-    escrever(
-        "\nAVISO: Foi detetado um sentimento impossível de apagar.", 2
-    )
-    escrever("\nPor isso, meu amor...", 3)
-    escrever("\nDesta vez, o QR Code é meu.", 2)
-    escrever("\nE o pedido também.", 2)
+    for linha in codigo:
+        st.session_state.mensagens.append(linha)
+        atualizar()
+        time.sleep(0.35)
 
     st.session_state.etapa = 3
 
-# Pergunta final
+# ETAPA 4 — Pergunta final
 def verificar_pedido():
     resposta = st.session_state.resposta.strip().lower()
 
@@ -119,29 +147,20 @@ def verificar_pedido():
 
     st.session_state.resposta = ""
 
-# Apresentação
 atualizar()
 
-if st.session_state.etapa == 1:
+if st.session_state.etapa == 3:
     st.text_input(
-        "Completa: Juro",
-        key="identidade",
-        on_change=verificar_identidade,
-        placeholder="Escreve aqui e carrega Enter"
-    )
-
-elif st.session_state.etapa == 3:
-    st.text_input(
-        "Queres namorar comigo?",
+        "Resposta",
         key="resposta",
         on_change=verificar_pedido,
         placeholder="Escreve aqui e carrega Enter"
     )
 
-elif st.session_state.etapa == 4:
+if st.session_state.etapa == 4:
     st.markdown("""
-    <div style="text-align:center; color:#ff8fab;
-                font-size:24px; padding:20px;">
+    <div style="text-align:center; font-size:35px;
+                color:#ff8fab; padding:20px;">
         ❤️
     </div>
     """, unsafe_allow_html=True)
