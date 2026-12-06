@@ -133,7 +133,7 @@ if st.session_state.etapa == 0:
 
     escrever("\nA iniciar o sistema...", 5)
     escrever("\n", 0)
-    escrever("A procurar...", 5)
+    escrever("\nA procurar...", 5)
     escrever(
         "\nPessoa encontrada: Édi de Ari Alves Figueiras", 2
     )
