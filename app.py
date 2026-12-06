@@ -179,7 +179,6 @@ def verificar_identidade():
 
     if resposta.lower() == "joca":
 
-        st.session_state.mensagens.append("")
         st.session_state.mensagens.append(
             "A analisar resposta..."
         )
@@ -296,7 +295,7 @@ def verificar_pedido():
     else:
 
         st.session_state.mensagens.append(
-            "Resposta inválida"
+            "Resposta inválida\n"
         )
 
     st.session_state.resposta = ""
@@ -329,10 +328,9 @@ if st.session_state.etapa == 4 and not st.session_state.finalizado:
 
     st.markdown("""
     <div style="text-align:center; padding:25px;">
-        <h1 style="color:#ff8fab;">❤️</h1>
+        <h1 style="color:#ff8fab;"></h1>
         <h3 style="color:white;">É OFICIAL!</h3>
         <p style="color:#ff8fab;">
-            A tua bebé é a mulher mais feliz do mundo!
         </p>
     </div>
     """, unsafe_allow_html=True)
