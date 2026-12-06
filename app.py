@@ -245,14 +245,21 @@ codigo = [
 atualizar()
 
 if st.session_state.etapa == 1:
+
+    st.markdown(
+        '<p style="color:white; font-family:monospace; '
+        'font-size:17px;">Completa: Juro</p>',
+        unsafe_allow_html=True
+    )
+
     col1, col2 = st.columns([0.06, 0.94])
-    
+
     with col1:
         st.markdown(
             '<p style="color:#00FF00; font-family:monospace;">-&gt;</p>',
             unsafe_allow_html=True
         )
-    
+
     with col2:
         st.text_input(
             "Resposta",
