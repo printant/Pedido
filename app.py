@@ -4,6 +4,7 @@ import html
 
 st.set_page_config(
     page_title="Sistema de investigação",
+    page_icon="🔐",
     layout="centered"
 )
 
@@ -66,10 +67,10 @@ def verificar_identidade():
     resposta = st.session_state.identidade.strip().lower()
 
     if resposta == "joca":
+        st.session_state.etapa = 2
         st.session_state.mensagens.append(
             "\nA analisar relacionamento..."
         )
-        st.session_state.etapa = 2
     else:
         st.session_state.mensagens.append("Tenta outra vez\n")
 
@@ -82,6 +83,11 @@ if st.session_state.etapa == 1:
         on_change=verificar_identidade,
         placeholder="Escreve aqui e carrega Enter"
     )
+elif st.session_state.etapa == 2:
+    st.empty()
+
+st.session_state.etapa = -1
+atualizar()
 
 # ETAPA 3 — Revelação do código
 codigo = [
