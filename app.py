@@ -18,7 +18,7 @@ st.markdown("""
 }
 
 .terminal {
-    background: #1e1f22;
+
     color: #dcdcdc;
     font-family: monospace;
     font-size: 16px;
