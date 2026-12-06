@@ -29,6 +29,9 @@ st.markdown("""
     border: 1px solid #777777;
     caret-color: #00FF00;
 }
+.stTextInput label {
+    color: white !important;
+}
 .stTextInput input::placeholder {
     color: #00FF00 !important;
     opacity: 1;
