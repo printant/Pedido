@@ -230,21 +230,19 @@ atualizar()
 
 if st.session_state.etapa == 1:
 
-    with entrada.container():
+    st.markdown(
+        '<p style="color:white; font-family:monospace;">'
+        'Completa: Juro</p>',
+        unsafe_allow_html=True
+    )
 
-        st.markdown(
-            '<p style="color:white; font-family:monospace; '
-            'font-size:17px;">Completa: Juro</p>',
-            unsafe_allow_html=True
-        )
-
-        st.text_input(
-            "Resposta",
-            key="identidade",
-            on_change=verificar_identidade,
-            placeholder="Escreve aqui e carrega Enter",
-            label_visibility="collapsed"
-        )
+    st.text_input(
+        "Resposta",
+        key="identidade",
+        on_change=verificar_identidade,
+        placeholder="Escreve aqui e carrega Enter",
+        label_visibility="collapsed"
+    )
 
 
 # DEPOIS DE ACERTAR JOCA
@@ -319,6 +317,7 @@ st.markdown("""
     <p style="
         color:white;
         font-size:21px;
+        font-weight:bold;
         margin:0;
         padding:0;
     ">É OFICIAL!</p>
