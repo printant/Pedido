@@ -220,7 +220,8 @@ codigo = [
     '        print("\\nO meu coração fica apertado...\\n")',
     '',
     '    else:',
-    '        print("\\nResposta inválida\\n")'
+    '        print("\\nResposta inválida\\n")',
+    ''
 ]
 
 
@@ -309,11 +310,9 @@ if st.session_state.etapa == 4 and not st.session_state.finalizado:
 
     st.session_state.finalizado = True
 
-    
-
-    escrever("A processar resposta...", 1.5)
+    escrever("A processar resposta...", 2)
     escrever("Relacionamento atualizado com sucesso.", 1.5)
-    escrever("Estado atual: NAMORADOS!", 2)
+    escrever("Estado atual: NAMORADOS!", 1.5)
 
     st.markdown("""
     <div style="text-align:center; padding:15px;">
