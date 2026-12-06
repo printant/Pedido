@@ -65,6 +65,7 @@ if st.session_state.etapa == 0:
     st.session_state.etapa = 1
 
 # Verificação da identidade
+
 def verificar_identidade():
     resposta = st.session_state.identidade.strip().lower()
 
@@ -78,6 +79,7 @@ def verificar_identidade():
         st.session_state.mensagens.append("Tenta outra vez\n")
 
     st.session_state.identidade = ""
+
 
 # Continuação do sistema
 if st.session_state.etapa == 2:
