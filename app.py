@@ -162,14 +162,22 @@ def verificar_identidade():
     resposta = st.session_state.identidade.strip().lower()
 
     if resposta == "joca":
+
         st.session_state.mensagens.append(
-            "\nA analisar relacionamento..."
+            "Completa: Juro joca"
         )
+
+        st.session_state.mensagens.append("")
+
+        st.session_state.mensagens.append(
+            "A analisar resposta..."
+        )
+
         st.session_state.etapa = 2
 
     else:
         st.session_state.mensagens.append(
-            "Tenta outra vez\n"
+            "Resposta incorreta. Tenta outra vez."
         )
 
     st.session_state.identidade = ""
