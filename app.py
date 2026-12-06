@@ -1,46 +1,145 @@
+import streamlit as st
 import time
+import html
 
-print("\nA iniciar o sistema...")
-time.sleep(5)
-print("\nA procurar...")
-time.sleep(5)
-print("\nPessoa encontrada: Édi de Ari Alves Figueiras")
-time.sleep(2)
-print("\nO sistema exige uma confirmação de identidade.\n")
-time.sleep(2)
-while True:
-    juro = input("Completa: Juro ").strip().lower()
-    if juro == "joca":
+st.set_page_config(
+    page_title="Sistema de investigação",
+    page_icon="❤️",
+    layout="centered"
+)
+
+st.markdown("""
+<style>
+.stApp {
+    background: #000000;
+    color: white;
+}
+.terminal {
+    background: #000000;
+    color: #ffffff;
+    font-family: monospace;
+    font-size: 17px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    padding: 15px 5px;
+}
+.stTextInput input {
+    background: #111111;
+    color: white;
+    border: 1px solid #777777;
+}
+label {
+    color: white !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# Inicialização
+if "etapa" not in st.session_state:
+    st.session_state.etapa = 0
+    st.session_state.mensagens = []
+
+terminal = st.empty()
+
+def atualizar():
+    texto = "\n".join(st.session_state.mensagens)
+    terminal.markdown(
+        f'<div class="terminal">{html.escape(texto)}</div>',
+        unsafe_allow_html=True
+    )
+
+def escrever(mensagem, espera=0):
+    time.sleep(espera)
+    st.session_state.mensagens.append(mensagem)
+    atualizar()
+
+# Início do sistema
+if st.session_state.etapa == 0:
+    st.session_state.etapa = -1
+
+    escrever("\nA iniciar o sistema...", 5)
+    escrever("\nA procurar...", 5)
+    escrever("\nPessoa encontrada: Édi de Ari Alves Figueiras", 2)
+    escrever("\nO sistema exige uma confirmação de identidade.\n", 2)
+
+    st.session_state.etapa = 1
+
+# Verificação da identidade
+def verificar_identidade():
+    resposta = st.session_state.identidade.strip().lower()
+
+    if resposta == "joca":
         time.sleep(1)
-        print("\nA analisar relacionamento...")
-        break
+        st.session_state.mensagens.append(
+            "\nA analisar relacionamento..."
+        )
+        st.session_state.etapa = 2
     else:
-        print("Tenta outra vez\n")
-time.sleep(2)
+        st.session_state.mensagens.append("Tenta outra vez\n")
 
-print("\nEstado atual: Existem assuntos por resolver.")
-time.sleep(2)
+    st.session_state.identidade = ""
 
-print("\nA iniciar protocolo de renovação...")
-time.sleep(2)
+# Continuação do sistema
+if st.session_state.etapa == 2:
+    st.session_state.etapa = -1
 
-print("\nAVISO: Foi detetado um sentimento impossível de apagar.")
-time.sleep(3)
+    escrever(
+        "\nEstado atual: Existem assuntos por resolver.", 2
+    )
+    escrever(
+        "\nA iniciar protocolo de renovação...", 2
+    )
+    escrever(
+        "\nAVISO: Foi detetado um sentimento impossível de apagar.", 2
+    )
+    escrever("\nPor isso, meu amor...", 3)
+    escrever("\nDesta vez, o QR Code é meu.", 2)
+    escrever("\nE o pedido também.", 2)
 
-print("\nPor isso, meu amor...")
-time.sleep(2)
+    st.session_state.etapa = 3
 
-print("\nDesta vez, o QR Code é meu.")
-time.sleep(2)
+# Pergunta final
+def verificar_pedido():
+    resposta = st.session_state.resposta.strip().lower()
 
-print("\nE o pedido também.")
-time.sleep(3)
-while True:
-    pedido = input("\nQueres namorar comigo?\n").strip().lower()
-    if pedido == "sim":
-        print("\nA tua bebé é a mulher mais feliz do mundo!\n")
-        break
-    elif pedido == "não":
-        print("O meu coração ficará à tua espera.️..")
+    if resposta == "sim":
+        st.session_state.mensagens.append(
+            "\nA tua bebé é a mulher mais feliz do mundo!\n"
+        )
+        st.session_state.etapa = 4
+
+    elif resposta == "não":
+        st.session_state.mensagens.append(
+            "O meu coração ficará à tua espera.️.."
+        )
     else:
-        print(f"Resposta inválida")
+        st.session_state.mensagens.append("Resposta inválida")
+
+    st.session_state.resposta = ""
+
+# Apresentação
+atualizar()
+
+if st.session_state.etapa == 1:
+    st.text_input(
+        "Completa: Juro",
+        key="identidade",
+        on_change=verificar_identidade,
+        placeholder="Escreve aqui e carrega Enter"
+    )
+
+elif st.session_state.etapa == 3:
+    st.text_input(
+        "Queres namorar comigo?",
+        key="resposta",
+        on_change=verificar_pedido,
+        placeholder="Escreve aqui e carrega Enter"
+    )
+
+elif st.session_state.etapa == 4:
+    st.markdown("""
+    <div style="text-align:center; color:#ff8fab;
+                font-size:24px; padding:20px;">
+        ❤️
+    </div>
+    """, unsafe_allow_html=True)
