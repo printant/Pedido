@@ -189,7 +189,7 @@ def verificar_identidade():
     else:
 
         st.session_state.mensagens.append(
-            "Resposta inválida"
+            "Resposta inválida\n"
         )
 
     st.session_state.identidade = ""
@@ -197,7 +197,6 @@ def verificar_identidade():
 
 # ETAPA 3 — CÓDIGO PYTHON
 codigo = [
-    'time.sleep(2)',
     '',
     'print("\\nEstado atual: Existem assuntos por resolver.\\n")',
     'time.sleep(2)',
