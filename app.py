@@ -197,8 +197,7 @@ if st.session_state.etapa == 0:
     st.session_state.etapa = 1
 
 
-# ETAPA 2 — PALAVRA SECRETA
-def verificar_identidade():
+# ETAPA 2 — PALAVRA SECRETAdef verificar_identidade():
     resposta = st.session_state.identidade.strip().lower()
 
     if resposta == "joca":
@@ -252,7 +251,6 @@ codigo = [
 ]
 
 # MOSTRAR TERMINAL E CAMPO DE IDENTIDADE
-# CAMPO DE IDENTIDADE
 if st.session_state.etapa == 1:
 
     st.markdown(
@@ -285,7 +283,7 @@ if st.session_state.etapa == 2:
     entrada.empty()
 
     st.session_state.etapa = -1
-
+    st.rerun()
     atualizar()
 
     time.sleep(1)
