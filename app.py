@@ -160,37 +160,42 @@ def verificar_identidade():
 
 
 # ETAPA 3 — Código Python
+
 codigo = [
     'time.sleep(2)',
     '',
-    'print("\\nEstado atual: Existem assuntos por resolver.\\n")',
+    'print("\\nEstado atual: Existem assuntos por resolver.")',
     'time.sleep(2)',
     '',
-    'print("\\nA iniciar protocolo de renovação...\\n")',
+    'print("\\nA iniciar protocolo de renovação...")',
     'time.sleep(2)',
     '',
-    'print("\\nAVISO: Foi detetado um sentimento impossível de apagar.\\n")',
+    'print("\\nAVISO: Foi detetado um sentimento impossível de apagar.")',
     'time.sleep(3)',
     '',
-    'print("\\nPor isso, meu amor...\\n")',
+    'print("\\nPor isso, meu amor...")',
     'time.sleep(2)',
     '',
-    'print("\\nDesta vez, o QR Code é meu.\\n")',
+    'print("\\nDesta vez, o QR Code é meu.")',
     'time.sleep(2)',
     '',
-    'print("\\nE o pedido também.\\n")',
+    'print("\\nE o pedido também.")',
     'time.sleep(3)',
     '',
     'while True:',
     '    pedido = input("\\nQueres namorar comigo?\\n").strip().lower()',
+    '',
     '    if pedido == "sim":',
     '        print("\\nÉ oficial!\\n")',
     '        break',
+    '',
     '    elif pedido == "não":',
-    '        print("\\nO meu coração fica apertado.️..\\n")',
+    '        print("O meu coração fica apertado.️..")',
+    '',
     '    else:',
-    '        print("\\nResposta inválida\\n")'
+    '        print("Resposta inválida")'
 ]
+
 
 
 # Mostrar terminal e campo de identidade
