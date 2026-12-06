@@ -117,13 +117,16 @@ def atualizar():
     linhas = []
 
     for mensagem in st.session_state.mensagens:
+        if mensagem.strip():
+            linha = colorir_python(mensagem)
+
         if mensagem == "Completa: Juro joca":
             linha = 'Completa: Juro <span style="color:#00FF00">joca</span>'
 
-            espacos = len(mensagem) - len(mensagem.lstrip(" "))
-            linha = "&nbsp;" * espacos + linha.lstrip(" ")
+        espacos = len(mensagem) - len(mensagem.lstrip(" "))
+        linha = "&nbsp;" * espacos + linha.lstrip(" ")
 
-            linhas.append(linha)
+        linhas.append(linha)
         else:
             linhas.append("&nbsp;")
 
