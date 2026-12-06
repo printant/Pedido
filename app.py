@@ -279,7 +279,7 @@ def verificar_pedido():
 
     elif resposta.lower() == "não":
         st.session_state.mensagens.append(
-            "O meu coração fica apertado..."
+            "O meu coração fica apertado...\n"
         )
 
     else:
