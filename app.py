@@ -274,7 +274,8 @@ def verificar_pedido():
         "__INPUT__:" + resposta
     )
 
-    if resposta.lower() == "\nsim":
+    if resposta.lower() == "sim":
+        st.session_state.mensagens.append("")
         st.session_state.etapa = 4
 
     elif resposta.lower() == "não":
