@@ -252,8 +252,7 @@ codigo = [
 ]
 
 # MOSTRAR TERMINAL E CAMPO DE IDENTIDADE
-atualizar()
-
+# CAMPO DE IDENTIDADE
 if st.session_state.etapa == 1:
 
     st.markdown(
@@ -262,20 +261,24 @@ if st.session_state.etapa == 1:
         unsafe_allow_html=True
     )
 
-    st.markdown(
-        '<p style="color:#00FF00; font-family:monospace;">&gt;</p>',
-        unsafe_allow_html=True
-    )
+    col1, col2 = st.columns([0.04, 0.96], gap="small")
 
-    st.text_input(
-        "Resposta",
-        key="identidade",
-        on_change=verificar_identidade,
-        placeholder="",
-        label_visibility="collapsed"
-    )
+    with col1:
+        st.markdown(
+            '<p style="color:#00FF00; font-family:monospace; '
+            'font-size:16px; margin-top:5px;">&gt;</p>',
+            unsafe_allow_html=True
+        )
+
+    with col2:
+        st.text_input(
+            "Resposta",
+            key="identidade",
+            on_change=verificar_identidade,
+            placeholder="",
+            label_visibility="collapsed"
+        )
         
-
 # DEPOIS DE ACERTAR A PALAVRA SECRETA
 if st.session_state.etapa == 2:
 
