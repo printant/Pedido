@@ -29,7 +29,6 @@ st.markdown("""
     border-radius: 6px;
 }
 
-/* Caixa original de resposta */
 .stTextInput input {
     background: #111111 !important;
     color: white !important;
@@ -117,19 +116,43 @@ def atualizar():
     linhas = []
 
     for mensagem in st.session_state.mensagens:
-        if mensagem.strip():
+
+        # RESPOSTAS À IDENTIDADE
+        if mensagem.startswith("IDENTIDADE_RESPOSTA:"):
+
+            resposta = html.escape(
+                mensagem.replace("IDENTIDADE_RESPOSTA:", "", 1)
+            )
+
+            linha = (
+                'Completa: Juro '
+                f'<span style="color:#00FF00">{resposta}</span>'
+            )
+
+        # RESPOSTAS À PERGUNTA FINAL
+        elif mensagem.startswith("RESPOSTA:"):
+
+            resposta = html.escape(
+                mensagem.replace("RESPOSTA:", "", 1)
+            )
+
+            linha = (
+                f'<span style="color:#00FF00">{resposta}</span>'
+            )
+
+        # RESTANTES MENSAGENS
+        elif mensagem.strip():
+
             linha = colorir_python(mensagem)
 
-            if mensagem.startswith("RESPOSTA:"):
-                resposta = html.escape(mensagem.replace("RESPOSTA:", "", 1))
-                linha = f'<span style="color:#00FF00">{resposta}</span>'
+            # Preservar a indentação
+            espacos = len(mensagem) - len(mensagem.lstrip(" "))
+            linha = "&nbsp;" * espacos + linha.lstrip(" ")
 
-                espacos = len(mensagem) - len(mensagem.lstrip(" "))
-                linha = "&nbsp;" * espacos + linha.lstrip(" ")
-
-                linhas.append(linha)
         else:
-            linhas.append("&nbsp;")
+            linha = "&nbsp;"
+
+        linhas.append(linha)
 
     texto = "<br>".join(linhas)
 
@@ -148,30 +171,34 @@ def escrever(texto, espera=0):
 
 # ETAPA 1 — INTRODUÇÃO
 if st.session_state.etapa == 0:
+
     st.session_state.etapa = -1
 
     escrever("\nA iniciar o sistema...", 5)
     escrever("\nA procurar...", 5)
+
     escrever(
         "\nPessoa encontrada: Édi de Ari Alves Figueiras", 2
     )
+
     escrever(
         "\nO sistema exige uma confirmação de identidade.\n", 2
     )
+
     st.session_state.etapa = 1
 
 
 # ETAPA 2 — PALAVRA SECRETA
 def verificar_identidade():
-    resposta = st.session_state.identidade.strip().lower()
 
-    if resposta == "joca":
+    resposta = st.session_state.identidade.strip()
 
-        st.session_state.mensagens.append(
-            "Completa: Juro joca"
-        )
+    # Guardar sempre a resposta no terminal
+    st.session_state.mensagens.append(
+        "IDENTIDADE_RESPOSTA:" + resposta
+    )
 
-        st.session_state.mensagens.append("")
+    if resposta.lower() == "joca":
 
         st.session_state.mensagens.append(
             "A analisar resposta..."
@@ -180,8 +207,9 @@ def verificar_identidade():
         st.session_state.etapa = 2
 
     else:
+
         st.session_state.mensagens.append(
-            "Resposta incorreta. Tenta outra vez."
+            "Resposta inválida. Tenta outra vez."
         )
 
     st.session_state.identidade = ""
@@ -228,20 +256,15 @@ codigo = [
 atualizar()
 
 if st.session_state.etapa == 1:
+
     with entrada.container():
 
-        st.markdown(
-            '<p style="color:white; font-family:monospace; '
-            'font-size:17px;">Completa: Juro</p>',
-            unsafe_allow_html=True
-        )
-
         st.text_input(
-            "Resposta",
+            "Completa: Juro",
             key="identidade",
             on_change=verificar_identidade,
             placeholder="Escreve aqui e carrega Enter",
-            label_visibility="collapsed"
+            label_visibility="visible"
         )
 
 
@@ -261,27 +284,32 @@ if st.session_state.etapa == 2:
         time.sleep(1.5)
 
     st.session_state.etapa = 3
+
     st.rerun()
 
 
-# ETAPA 4 — PERGUNTA FINALdef verificar_pedido():
+# ETAPA 4 — PERGUNTA FINAL
+def verificar_pedido():
 
     resposta = st.session_state.resposta.strip().lower()
 
-    # Guardar a resposta no terminal a verde
+    # Guardar sempre a resposta no terminal
     st.session_state.mensagens.append(
-        f"RESPOSTA:{resposta}"
+        "RESPOSTA:" + resposta
     )
 
     if resposta == "sim":
+
         st.session_state.etapa = 4
 
     elif resposta == "não":
+
         st.session_state.mensagens.append(
             "O meu coração fica apertado..."
         )
 
     else:
+
         st.session_state.mensagens.append(
             "Resposta inválida"
         )
@@ -304,18 +332,31 @@ if st.session_state.etapa == 3:
     )
 
 
-# ETAPA 5 — RESPOSTA FINAL
+# ETAPA 5 — PROCESSAMENTO DA RESPOSTA
 if st.session_state.etapa == 4:
 
-    escrever("\nA processar resposta...", 1.5)
-    escrever("Relacionamento atualizado com sucesso.", 1.5)
-    escrever("Estado atual: NAMORADOS!", 2)
+    st.session_state.etapa = -1
+    st.rerun()
+
+
+# ETAPA 6 — REVELAÇÃO FINAL
+if st.session_state.etapa == -1 and st.session_state.mensagens and st.session_state.mensagens[-1] == "":
+
+    if st.session_state.mensagens[-2:-1] == ["RESPOSTA:sim"]:
+
+        escrever("\nA processar resposta...", 1.5)
+        escrever("Relacionamento atualizado com sucesso.", 1.5)
+        escrever("Estado atual: NAMORADOS!", 2)
+
+        st.session_state.etapa = 5
+        st.rerun()
+
+
+if st.session_state.etapa == 5:
 
     st.markdown("""
     <div style="text-align:center; padding:25px;">
-        <h1 style="color:#ff8fab;"></h1>
+        <h1 style="color:#ff8fab;">❤️</h1>
         <h3 style="color:white;">É OFICIAL!</h3>
-        <p style="color:#ff8fab;">
-        </p>
     </div>
     """, unsafe_allow_html=True)
