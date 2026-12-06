@@ -30,31 +30,29 @@ st.markdown("""
 }
 
 /* CAMPO DE IDENTIDADE SEM CAIXA */
-.st-key-identidade,
-.st-key-identidade > div,
-.st-key-identidade div[data-baseweb="input"],
-.st-key-identidade div[data-baseweb="base-input"] {
+.st-key-identidade {
+    margin-top: -12px;
+}
+
+.st-key-identidade div[data-baseweb="input"] {
     background: transparent !important;
-    background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    outline: none !important;
 }
 
 .st-key-identidade input {
     background: transparent !important;
-    background-color: transparent !important;
     color: #00FF00 !important;
     border: none !important;
     box-shadow: none !important;
     outline: none !important;
     font-family: monospace !important;
     font-size: 16px !important;
+    padding-left: 0 !important;
     caret-color: #00FF00 !important;
 }
 
 .st-key-identidade input:focus {
-    background: transparent !important;
     border: none !important;
     box-shadow: none !important;
 }
