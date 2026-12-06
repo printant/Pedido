@@ -76,13 +76,18 @@ def verificar_identidade():
 
     st.session_state.identidade = ""
 
-if st.session_state.etapa == 1:
-    st.text_input(
-        "Completa: Juro",
-        key="identidade",
-        on_change=verificar_identidade,
-        placeholder="Escreve aqui e carrega Enter"
-    )
+st.markdown(
+    '<p style="color:white; font-family:monospace; font-size:17px;">Completa: Juro</p>',
+    unsafe_allow_html=True
+)
+
+st.text_input(
+    "Resposta",
+    key="identidade",
+    on_change=verificar_identidade,
+    placeholder="Escreve aqui e carrega Enter",
+    label_visibility="collapsed"
+)
 elif st.session_state.etapa == 2:
     st.empty()
 
