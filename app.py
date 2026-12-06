@@ -31,11 +31,15 @@ st.markdown("""
 
 /* Caixa original de resposta */
 .stTextInput input {
-    background: #111111 !important;
-    color: white !important;
-    border: 1px solid #777777 !important;
-    caret-color: #00FF00 !important;
+    background: transparent !important;
+    color: #00FF00 !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
     font-family: monospace !important;
+    font-size: 16px !important;
+    caret-color: #00FF00 !important;
+    padding-left: 0 !important;
 }
 
 .stTextInput label {
@@ -213,22 +217,30 @@ codigo = [
 
 
 # MOSTRAR TERMINAL E CAMPO DE IDENTIDADE
-atualizar()
-
 if st.session_state.etapa == 1:
-    with entrada.container():
 
+    col1, col2 = st.columns([0.38, 0.62], gap="small")
+
+    with col1:
         st.markdown(
-            '<p style="color:white; font-family:monospace; '
-            'font-size:17px;">Completa: Juro</p>',
+            """
+            <p style="
+                color: white;
+                font-family: monospace;
+                font-size: 16px;
+                white-space: nowrap;
+                margin-top: 12px;
+            ">Completa: Juro</p>
+            """,
             unsafe_allow_html=True
         )
 
+    with col2:
         st.text_input(
             "Resposta",
             key="identidade",
             on_change=verificar_identidade,
-            placeholder="Escreve aqui e carrega Enter",
+            placeholder="",
             label_visibility="collapsed"
         )
 
