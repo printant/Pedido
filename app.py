@@ -2,6 +2,7 @@
 import streamlit as st
 import time
 import html
+import re
 
 st.set_page_config(
     page_title="Sistema de investigação",
@@ -15,23 +16,29 @@ st.markdown("""
     background: #000000;
     color: white;
 }
+
 .terminal {
-    background: #000000;
-    color: #ffffff;
+    background: #1e1f22;
+    color: #dcdcdc;
     font-family: monospace;
     font-size: 16px;
     line-height: 1.7;
     white-space: pre-wrap;
+    padding: 12px;
+    border-radius: 6px;
 }
+
 .stTextInput input {
     background: #111111;
     color: white;
     border: 1px solid #777777;
     caret-color: #00FF00;
 }
+
 .stTextInput label {
     color: white !important;
 }
+
 .stTextInput input::placeholder {
     color: #00FF00 !important;
     opacity: 1;
@@ -47,17 +54,72 @@ if "etapa" not in st.session_state:
 terminal = st.empty()
 entrada = st.empty()
 
+# CORES PYCHARM
+def colorir_python(linha):
+    escaped = html.escape(linha)
+
+    # Strings - laranja
+    escaped = re.sub(
+        r'(&quot;.*?&quot;|&#x27;.*?&#x27;)',
+        r'<span style="color:#CE9178">\1</span>',
+        escaped
+    )
+
+    # Palavras reservadas - roxo
+    escaped = re.sub(
+        r'\b(import|from|while|if|else|elif|break|in|and|or|not)\b',
+        r'<span style="color:#C586C0">\1</span>',
+        escaped
+    )
+
+    # Valores especiais - azul
+    escaped = re.sub(
+        r'\b(True|False|None)\b',
+        r'<span style="color:#569CD6">\1</span>',
+        escaped
+    )
+
+    # Funções - amarelo
+    escaped = re.sub(
+        r'\b(print|input|sleep|strip|lower)\b',
+        r'<span style="color:#DCDCAA">\1</span>',
+        escaped
+    )
+
+    return escaped
+
+
 def atualizar():
-    texto = "\n".join(st.session_state.mensagens)
+    linhas = []
+
+    for mensagem in st.session_state.mensagens:
+        if mensagem.strip() and (
+            mensagem.startswith("    ")
+            or mensagem.startswith("print")
+            or mensagem.startswith("time.")
+            or mensagem.startswith("while")
+            or mensagem.startswith("if")
+            or mensagem.startswith("elif")
+            or mensagem.startswith("else")
+            or mensagem.startswith("break")
+        ):
+            linhas.append(colorir_python(mensagem))
+        else:
+            linhas.append(html.escape(mensagem))
+
+    texto = "\n".join(linhas)
+
     terminal.markdown(
-        f'<div class="terminal">{html.escape(texto)}</div>',
+        f'<div class="terminal">{texto}</div>',
         unsafe_allow_html=True
     )
+
 
 def escrever(texto, espera=0):
     time.sleep(espera)
     st.session_state.mensagens.append(texto)
     atualizar()
+
 
 # ETAPA 1 — Introdução
 if st.session_state.etapa == 0:
@@ -74,6 +136,7 @@ if st.session_state.etapa == 0:
 
     st.session_state.etapa = 1
 
+
 # ETAPA 2 — Palavra secreta
 def verificar_identidade():
     resposta = st.session_state.identidade.strip().lower()
@@ -87,6 +150,7 @@ def verificar_identidade():
         st.session_state.mensagens.append("Tenta outra vez\n")
 
     st.session_state.identidade = ""
+
 
 # ETAPA 3 — Código Python
 codigo = [
@@ -121,6 +185,7 @@ codigo = [
     '        print("Resposta inválida")'
 ]
 
+
 # Mostrar terminal e campo de identidade
 atualizar()
 
@@ -140,6 +205,7 @@ if st.session_state.etapa == 1:
             label_visibility="collapsed"
         )
 
+
 # Depois de acertar, limpar a área de identidade
 if st.session_state.etapa == 2:
     entrada.empty()
@@ -155,24 +221,26 @@ if st.session_state.etapa == 2:
     st.session_state.etapa = 3
     st.rerun()
 
+
 # ETAPA 4 — Pergunta final
 def verificar_pedido():
     resposta = st.session_state.resposta.strip().lower()
 
     if resposta == "sim":
         st.session_state.mensagens.append(
-            "\nA tua bebé é a mulher mais feliz do mundo!\n"
+            "\nÉ oficial!\n"
         )
         st.session_state.etapa = 4
 
     elif resposta == "não":
         st.session_state.mensagens.append(
-            "O meu coração ficará à tua espera.️.."
+            "O meu coração fica apertado.️.."
         )
     else:
         st.session_state.mensagens.append("Resposta inválida")
 
     st.session_state.resposta = ""
+
 
 atualizar()
 
@@ -183,6 +251,7 @@ if st.session_state.etapa == 3:
         on_change=verificar_pedido,
         placeholder="Escreve aqui e carrega Enter"
     )
+
 
 if st.session_state.etapa == 4:
     atualizar()
