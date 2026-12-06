@@ -124,7 +124,11 @@ def atualizar():
     texto = "\n".join(linhas)
 
     terminal.markdown(
-        f'<div class="terminal">{texto}</div>',
+        f"""
+        <div class="terminal">
+            {texto}
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
