@@ -86,6 +86,12 @@ def colorir_python(linha):
         escaped
     )
 
+    # \n — verde-água
+    escaped = escaped.replace(
+        r'\n',
+        '<span style="color:#4EC9B0">\\n</span>'
+    )
+
     return escaped
 
 
