@@ -210,10 +210,10 @@ codigo = [
     '        break',
     '',
     '    elif pedido == "não":',
-    '        print("O meu coração fica apertado.️..\\n")',
+    '        print("\\nO meu coração fica apertado.️..\\n")',
     '',
     '    else:',
-    '        print("Resposta inválida")'
+    '        print("\\nResposta inválida\\n")'
 ]
 
 
