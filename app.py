@@ -117,17 +117,23 @@ def atualizar():
 
     for mensagem in st.session_state.mensagens:
         if mensagem.strip():
-            linhas.append(colorir_python(mensagem))
-        else:
-            linhas.append("")
+            linha = colorir_python(mensagem)
 
-    texto = "\n".join(linhas)
+            # Preservar a indentação
+            espacos = len(mensagem) - len(mensagem.lstrip(" "))
+
+            linha = "&nbsp;" * espacos + linha.lstrip(" ")
+
+            linhas.append(linha)
+        else:
+            linhas.append("&nbsp;")
+
+    texto = "<br>".join(linhas)
 
     terminal.markdown(
         f'<div class="terminal">{texto}</div>',
         unsafe_allow_html=True
     )
-
 
 def escrever(texto, espera=0):
     time.sleep(espera)
