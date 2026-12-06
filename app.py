@@ -309,7 +309,7 @@ if st.session_state.etapa == 4 and not st.session_state.finalizado:
 
     st.session_state.finalizado = True
 
-    atualizar()
+    
 
     escrever("A processar resposta...", 1.5)
     escrever("Relacionamento atualizado com sucesso.", 1.5)
