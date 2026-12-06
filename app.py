@@ -318,7 +318,7 @@ st.markdown("""
 <div style="text-align:center; padding:0; margin:0;">
     <p style="
         color:white;
-        font-size:18px;
+        font-size:21px;
         margin:0;
         padding:0;
     ">É OFICIAL!</p>
