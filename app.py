@@ -201,7 +201,7 @@ def verificar_identidade():
     if resposta.lower() == "joca":
 
         st.session_state.mensagens.append(
-            "A analisar resposta..."
+            "\nA analisar resposta..."
         )
 
         st.session_state.etapa = 2
@@ -356,7 +356,7 @@ if st.session_state.etapa == 5:
 
     st.markdown("""
     <div style="text-align:center; padding:25px;">
-        <h1 style="color:#ff8fab;">❤️</h1>
+        <h1 style="color:#ff8fab;"></h1>
         <h3 style="color:white;">É OFICIAL!</h3>
     </div>
     """, unsafe_allow_html=True)
