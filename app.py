@@ -27,14 +27,11 @@ st.markdown("""
     background: #111111;
     color: white;
     border: 1px solid #777777;
+    caret-color: #00FF00;
 }
 .stTextInput input::placeholder {
     color: #00FF00 !important;
     opacity: 1;
-}
-
-.stTextInput input {
-    caret-color: #00FF00;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -42,9 +39,10 @@ st.markdown("""
 if "etapa" not in st.session_state:
     st.session_state.etapa = 0
     st.session_state.mensagens = []
-    st.session_state.iniciado = False
+    st.session_state.codigo_index = 0
 
 terminal = st.empty()
+entrada = st.empty()
 
 def atualizar():
     texto = "\n".join(st.session_state.mensagens)
@@ -64,8 +62,12 @@ if st.session_state.etapa == 0:
 
     escrever("\nA iniciar o sistema...", 5)
     escrever("\nA procurar...", 5)
-    escrever("\nPessoa encontrada: Édi de Ari Alves Figueiras", 2)
-    escrever("\nO sistema exige uma confirmação de identidade.\n", 2)
+    escrever(
+        "\nPessoa encontrada: Édi de Ari Alves Figueiras", 2
+    )
+    escrever(
+        "\nO sistema exige uma confirmação de identidade.\n", 2
+    )
 
     st.session_state.etapa = 1
 
@@ -74,34 +76,14 @@ def verificar_identidade():
     resposta = st.session_state.identidade.strip().lower()
 
     if resposta == "joca":
-    st.session_state.mensagens.append(
-        "\nA analisar relacionamento..."
-    )
-    st.session_state.etapa = 2
-    area_identidade.empty()
+        st.session_state.mensagens.append(
+            "\nA analisar relacionamento..."
+        )
+        st.session_state.etapa = 2
     else:
         st.session_state.mensagens.append("Tenta outra vez\n")
 
     st.session_state.identidade = ""
-
-atualizar()
-
-if st.session_state.etapa == 1:
-    area_identidade = st.container()
-
-    with area_identidade:
-        st.markdown(
-            '<p style="color:white; font-family:monospace; font-size:17px;">Completa: Juro</p>',
-            unsafe_allow_html=True
-        )
-
-        st.text_input(
-            "Resposta",
-            key="identidade",
-            on_change=verificar_identidade,
-            placeholder="Escreve e carrega Enter",
-            label_visibility="collapsed"
-        )
 
 # ETAPA 3 — Código Python
 codigo = [
@@ -136,7 +118,28 @@ codigo = [
     '        print("Resposta inválida")'
 ]
 
+# Mostrar terminal e campo de identidade
+atualizar()
+
+if st.session_state.etapa == 1:
+    with entrada.container():
+        st.markdown(
+            '<p style="color:white; font-family:monospace; '
+            'font-size:17px;">Completa: Juro</p>',
+            unsafe_allow_html=True
+        )
+
+        st.text_input(
+            "Resposta",
+            key="identidade",
+            on_change=verificar_identidade,
+            placeholder="Escreve e carrega Enter",
+            label_visibility="collapsed"
+        )
+
+# Depois de acertar, limpar a área de identidade
 if st.session_state.etapa == 2:
+    entrada.empty()
     st.session_state.etapa = -1
     atualizar()
     time.sleep(1)
@@ -147,6 +150,7 @@ if st.session_state.etapa == 2:
         time.sleep(1.5)
 
     st.session_state.etapa = 3
+    st.rerun()
 
 # ETAPA 4 — Pergunta final
 def verificar_pedido():
@@ -174,10 +178,11 @@ if st.session_state.etapa == 3:
         "Resposta",
         key="resposta",
         on_change=verificar_pedido,
-        placeholder="Escreve aqui e carrega Enter"
+        placeholder="Escreve e carrega Enter"
     )
 
 if st.session_state.etapa == 4:
+    atualizar()
     st.markdown("""
     <div style="text-align:center; font-size:35px;
                 color:#ff8fab; padding:20px;">
