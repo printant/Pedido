@@ -28,7 +28,17 @@ st.markdown("""
     padding: 12px;
     border-radius: 6px;
 }
-
+.terminal-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #00FF00;
+    font-family: monospace;
+    font-size: 16px;
+    width: 100px;
+    padding: 0;
+    caret-color: #00FF00;
+}
 /* Caixa original de resposta */
 .stTextInput input {
     background: transparent !important;
@@ -219,30 +229,30 @@ codigo = [
 # MOSTRAR TERMINAL E CAMPO DE IDENTIDADE
 if st.session_state.etapa == 1:
 
-    col1, col2 = st.columns([0.38, 0.62], gap="small")
-
-    with col1:
-        st.markdown(
-            """
-            <p style="
-                color: white;
+    st.components.v1.html("""
+    <div style="
+        background: black;
+        color: white;
+        font-family: monospace;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+    ">
+        <span>Completa: Juro&nbsp;</span>
+        <input id="joca" autofocus
+            style="
+                background: transparent;
+                border: none;
+                outline: none;
+                color: #00FF00;
                 font-family: monospace;
                 font-size: 16px;
-                white-space: nowrap;
-                margin-top: 12px;
-            ">Completa: Juro</p>
-            """,
-            unsafe_allow_html=True
-        )
-
-    with col2:
-        st.text_input(
-            "Resposta",
-            key="identidade",
-            on_change=verificar_identidade,
-            placeholder="",
-            label_visibility="collapsed"
-        )
+                width: 100px;
+                padding: 0;
+            "
+        />
+    </div>
+    """, height=35)
 
 
 # DEPOIS DE ACERTAR A PALAVRA SECRETA
