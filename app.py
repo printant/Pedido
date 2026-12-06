@@ -24,13 +24,14 @@ st.markdown("""
     font-size: 16px;
     line-height: 1.7;
     white-space: pre-wrap;
+    tab-size: 4;
     padding: 12px;
     border-radius: 6px;
 }
 
 .stTextInput input {
     background: #000000;
-    color: white;
+    color: white !important;
     border: 1px solid #777777;
     caret-color: #00FF00;
 }
@@ -46,6 +47,8 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+
+# INICIALIZAÇÃO
 if "etapa" not in st.session_state:
     st.session_state.etapa = 0
     st.session_state.mensagens = []
@@ -54,14 +57,21 @@ if "etapa" not in st.session_state:
 terminal = st.empty()
 entrada = st.empty()
 
+
 # CORES PYCHARM
 def colorir_python(linha):
     escaped = html.escape(linha)
 
-    # Strings - laranja
+    # Guardar strings antes de colorir outras palavras
+    strings = []
+
+    def guardar_string(match):
+        strings.append(match.group(0))
+        return f"@@STRING{len(strings)-1}@@"
+
     escaped = re.sub(
-        r'(&quot;.*?&quot;|&#x27;.*?&#x27;)',
-        r'<span style="color:#CE9178">\1</span>',
+        r'&quot;.*?&quot;|&#x27;.*?&#x27;',
+        guardar_string,
         escaped
     )
 
@@ -86,32 +96,30 @@ def colorir_python(linha):
         escaped
     )
 
-    # \n — verde-água
-    escaped = escaped.replace(
-        r'\n',
-        '<span style="color:#4EC9B0">\\n</span>'
-    )
+    # Recuperar strings - laranja
+    for i, string in enumerate(strings):
+        string_colorida = string.replace(
+            r'\n',
+            '<span style="color:#4EC9B0">\\n</span>'
+        )
+
+        escaped = escaped.replace(
+            f"@@STRING{i}@@",
+            f'<span style="color:#CE9178">{string_colorida}</span>'
+        )
 
     return escaped
 
 
+# ATUALIZAR TERMINAL
 def atualizar():
     linhas = []
 
     for mensagem in st.session_state.mensagens:
-        if mensagem.strip() and (
-            mensagem.startswith("    ")
-            or mensagem.startswith("print")
-            or mensagem.startswith("time.")
-            or mensagem.startswith("while")
-            or mensagem.startswith("if")
-            or mensagem.startswith("elif")
-            or mensagem.startswith("else")
-            or mensagem.startswith("break")
-        ):
+        if mensagem.strip():
             linhas.append(colorir_python(mensagem))
         else:
-            linhas.append(html.escape(mensagem))
+            linhas.append("")
 
     texto = "\n".join(linhas)
 
@@ -120,21 +128,25 @@ def atualizar():
         unsafe_allow_html=True
     )
 
+
 def escrever(texto, espera=0):
     time.sleep(espera)
     st.session_state.mensagens.append(texto)
     atualizar()
 
 
-# ETAPA 1 — Introdução
+# ETAPA 1 — INTRODUÇÃO
 if st.session_state.etapa == 0:
     st.session_state.etapa = -1
 
-    escrever("\nA iniciar o sistema..."\n, 5)
-    escrever("\nA procurar...", 5)
+    escrever("\nA iniciar o sistema...", 5)
+    escrever("", 0)
+    escrever("A procurar...", 5)
+
     escrever(
         "\nPessoa encontrada: Édi de Ari Alves Figueiras", 2
     )
+
     escrever(
         "\nO sistema exige uma confirmação de identidade.\n", 2
     )
@@ -142,7 +154,7 @@ if st.session_state.etapa == 0:
     st.session_state.etapa = 1
 
 
-# ETAPA 2 — Palavra secreta
+# ETAPA 2 — PALAVRA SECRETA
 def verificar_identidade():
     resposta = st.session_state.identidade.strip().lower()
 
@@ -151,14 +163,16 @@ def verificar_identidade():
             "\nA analisar relacionamento..."
         )
         st.session_state.etapa = 2
+
     else:
-        st.session_state.mensagens.append("Tenta outra vez\n")
+        st.session_state.mensagens.append(
+            "Tenta outra vez\n"
+        )
 
     st.session_state.identidade = ""
 
 
-# ETAPA 3 — Código Python
-
+# ETAPA 3 — CÓDIGO PYTHON
 codigo = [
     'time.sleep(2)',
     '',
@@ -195,12 +209,12 @@ codigo = [
 ]
 
 
-
-# Mostrar terminal e campo de identidade
+# MOSTRAR TERMINAL E CAMPO DE IDENTIDADE
 atualizar()
 
 if st.session_state.etapa == 1:
     with entrada.container():
+
         st.markdown(
             '<p style="color:white; font-family:monospace; '
             'font-size:17px;">Completa: Juro</p>',
@@ -216,11 +230,15 @@ if st.session_state.etapa == 1:
         )
 
 
-# Depois de acertar, limpar a área de identidade
+# DEPOIS DE ACERTAR A PALAVRA SECRETA
 if st.session_state.etapa == 2:
+
     entrada.empty()
+
     st.session_state.etapa = -1
+
     atualizar()
+
     time.sleep(1)
 
     for linha in codigo:
@@ -229,32 +247,44 @@ if st.session_state.etapa == 2:
         time.sleep(1.5)
 
     st.session_state.etapa = 3
+
     st.rerun()
 
 
-# ETAPA 4 — Pergunta final
+# ETAPA 4 — PERGUNTA FINAL
 def verificar_pedido():
+
     resposta = st.session_state.resposta.strip().lower()
 
     if resposta == "sim":
+
         st.session_state.mensagens.append(
-            "\\nÉ oficial!\\n"
+            "\nÉ oficial!\n"
         )
+
         st.session_state.etapa = 4
 
     elif resposta == "não":
+
         st.session_state.mensagens.append(
             "O meu coração fica apertado.️.."
         )
+
     else:
-        st.session_state.mensagens.append("Resposta inválida")
+
+        st.session_state.mensagens.append(
+            "Resposta inválida"
+        )
 
     st.session_state.resposta = ""
 
 
 atualizar()
 
+
+# CAMPO DA PERGUNTA FINAL
 if st.session_state.etapa == 3:
+
     st.text_input(
         "Resposta",
         key="resposta",
@@ -263,10 +293,14 @@ if st.session_state.etapa == 3:
     )
 
 
+# ETAPA 5 — RESPOSTA FINAL
 if st.session_state.etapa == 4:
+
     atualizar()
+
     st.markdown("""
     <div style="text-align:center; font-size:35px;
                 color:#ff8fab; padding:20px;">
+    ❤️
     </div>
     """, unsafe_allow_html=True)
