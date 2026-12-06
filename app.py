@@ -305,6 +305,5 @@ if st.session_state.etapa == 4:
     st.markdown("""
     <div style="text-align:center; font-size:35px;
                 color:#ff8fab; padding:20px;">
-    ❤️
     </div>
     """, unsafe_allow_html=True)
