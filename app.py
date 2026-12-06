@@ -28,7 +28,20 @@ st.markdown("""
     padding: 12px;
     border-radius: 6px;
 }
+/* Alinhar o prompt e o campo de escrita */
+.prompt-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
 
+.prompt-arrow {
+    color: #00FF00;
+    font-family: monospace;
+    font-size: 16px;
+    white-space: pre;
+}
 /* Remover completamente a caixa do campo de resposta */
 .stTextInput,
 .stTextInput > div,
@@ -201,7 +214,6 @@ def verificar_identidade():
 
     st.session_state.identidade = ""
 
-
 # ETAPA 3 — CÓDIGO PYTHON
 
 codigo = [
@@ -240,7 +252,6 @@ codigo = [
 ]
 
 
-
 # MOSTRAR TERMINAL E CAMPO DE IDENTIDADE
 atualizar()
 
@@ -252,24 +263,20 @@ if st.session_state.etapa == 1:
         unsafe_allow_html=True
     )
 
-    col1, col2 = st.columns([0.06, 0.94])
+    st.markdown(
+        '<div class="prompt-row">'
+        '<span class="prompt-arrow">-&gt;</span>'
+        '</div>',
+        unsafe_allow_html=True
+    )
 
-    with col1:
-        st.markdown(
-            '<p style="color:#00FF00; font-family:monospace;">-&gt;</p>',
-            unsafe_allow_html=True
-        )
-
-    with col2:
-        st.text_input(
-            "Resposta",
-            key="identidade",
-            on_change=verificar_identidade,
-            placeholder="",
-            label_visibility="collapsed"
-        )
-
-# DEPOIS DE ACERTAR A PALAVRA SECRETA
+    st.text_input(
+        "Resposta",
+        key="identidade",
+        on_change=verificar_identidade,
+        placeholder="",
+        label_visibility="collapsed"
+    )# DEPOIS DE ACERTAR A PALAVRA SECRETA
 if st.session_state.etapa == 2:
 
     entrada.empty()
