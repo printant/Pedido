@@ -53,7 +53,7 @@ st.markdown("""
 if "etapa" not in st.session_state:
     st.session_state.etapa = 0
     st.session_state.mensagens = []
-    st.session_state.codigo_index = 0
+    st.session_state.finalizado = False
 
 terminal = st.empty()
 entrada = st.empty()
@@ -75,28 +75,24 @@ def colorir_python(linha):
         escaped
     )
 
-    # Palavras reservadas
     escaped = re.sub(
         r'\b(import|from|while|if|else|elif|break|in|and|or|not)\b',
         r'<span style="color:#C586C0">\1</span>',
         escaped
     )
 
-    # Valores especiais
     escaped = re.sub(
         r'\b(True|False|None)\b',
         r'<span style="color:#569CD6">\1</span>',
         escaped
     )
 
-    # Funções
     escaped = re.sub(
         r'\b(print|input|sleep|strip|lower)\b',
         r'<span style="color:#DCDCAA">\1</span>',
         escaped
     )
 
-    # Recuperar strings
     for i, string in enumerate(strings):
         string_colorida = string.replace(
             r'\n',
@@ -117,42 +113,25 @@ def atualizar():
 
     for mensagem in st.session_state.mensagens:
 
-        # RESPOSTAS À IDENTIDADE
-        if mensagem.startswith("IDENTIDADE_RESPOSTA:"):
+        # Respostas do utilizador a verde
+        if mensagem.startswith("__INPUT__:"):
+            resposta = mensagem.replace("__INPUT__:", "", 1)
 
-            resposta = html.escape(
-                mensagem.replace("IDENTIDADE_RESPOSTA:", "", 1)
+            linhas.append(
+                f'<span style="color:#00FF00">'
+                f'{html.escape(resposta)}</span>'
             )
 
-            linha = (
-                'Completa: Juro '
-                f'<span style="color:#00FF00">{resposta}</span>'
-            )
-
-        # RESPOSTAS À PERGUNTA FINAL
-        elif mensagem.startswith("RESPOSTA:"):
-
-            resposta = html.escape(
-                mensagem.replace("RESPOSTA:", "", 1)
-            )
-
-            linha = (
-                f'<span style="color:#00FF00">{resposta}</span>'
-            )
-
-        # RESTANTES MENSAGENS
         elif mensagem.strip():
-
             linha = colorir_python(mensagem)
 
-            # Preservar a indentação
             espacos = len(mensagem) - len(mensagem.lstrip(" "))
             linha = "&nbsp;" * espacos + linha.lstrip(" ")
 
-        else:
-            linha = "&nbsp;"
+            linhas.append(linha)
 
-        linhas.append(linha)
+        else:
+            linhas.append("&nbsp;")
 
     texto = "<br>".join(linhas)
 
@@ -193,15 +172,16 @@ def verificar_identidade():
 
     resposta = st.session_state.identidade.strip()
 
-    # Guardar sempre a resposta no terminal
+    # Mostrar sempre a resposta a verde
     st.session_state.mensagens.append(
-        "IDENTIDADE_RESPOSTA:" + resposta
+        "__INPUT__:" + resposta
     )
 
     if resposta.lower() == "joca":
 
+        st.session_state.mensagens.append("")
         st.session_state.mensagens.append(
-            "\nA analisar resposta..."
+            "A analisar resposta..."
         )
 
         st.session_state.etapa = 2
@@ -209,7 +189,7 @@ def verificar_identidade():
     else:
 
         st.session_state.mensagens.append(
-            "Resposta inválida. Tenta outra vez.\n"
+            "Resposta inválida"
         )
 
     st.session_state.identidade = ""
@@ -217,6 +197,7 @@ def verificar_identidade():
 
 # ETAPA 3 — CÓDIGO PYTHON
 codigo = [
+    'time.sleep(2)',
     '',
     'print("\\nEstado atual: Existem assuntos por resolver.\\n")',
     'time.sleep(2)',
@@ -251,23 +232,29 @@ codigo = [
 ]
 
 
-# MOSTRAR TERMINAL E CAMPO DE IDENTIDADE
+# MOSTRAR CAMPO DE IDENTIDADE
 atualizar()
 
 if st.session_state.etapa == 1:
 
     with entrada.container():
 
+        st.markdown(
+            '<p style="color:white; font-family:monospace; '
+            'font-size:17px;">Completa: Juro</p>',
+            unsafe_allow_html=True
+        )
+
         st.text_input(
-            "Completa: Juro",
+            "Resposta",
             key="identidade",
             on_change=verificar_identidade,
             placeholder="Escreve aqui e carrega Enter",
-            label_visibility="visible"
+            label_visibility="collapsed"
         )
 
 
-# DEPOIS DE ACERTAR A PALAVRA SECRETA
+# DEPOIS DE ACERTAR JOCA
 if st.session_state.etapa == 2:
 
     entrada.empty()
@@ -283,25 +270,25 @@ if st.session_state.etapa == 2:
         time.sleep(1.5)
 
     st.session_state.etapa = 3
-
     st.rerun()
 
 
 # ETAPA 4 — PERGUNTA FINAL
 def verificar_pedido():
 
-    resposta = st.session_state.resposta.strip().lower()
+    resposta = st.session_state.resposta.strip()
 
-    # Guardar sempre a resposta no terminal
+    # Mostrar sempre o que foi escrito a verde
     st.session_state.mensagens.append(
-        "RESPOSTA:" + resposta
+        "__INPUT__:" + resposta
     )
 
-    if resposta == "sim":
+    if resposta.lower() == "sim":
 
+        st.session_state.mensagens.append("")
         st.session_state.etapa = 4
 
-    elif resposta == "não":
+    elif resposta.lower() == "não":
 
         st.session_state.mensagens.append(
             "O meu coração fica apertado..."
@@ -316,10 +303,9 @@ def verificar_pedido():
     st.session_state.resposta = ""
 
 
+# CAMPO DA PERGUNTA FINAL
 atualizar()
 
-
-# CAMPO DA PERGUNTA FINAL
 if st.session_state.etapa == 3:
 
     st.text_input(
@@ -331,31 +317,23 @@ if st.session_state.etapa == 3:
     )
 
 
-# ETAPA 5 — PROCESSAMENTO DA RESPOSTA
-if st.session_state.etapa == 4:
+# ETAPA 5 — RESPOSTA FINAL
+if st.session_state.etapa == 4 and not st.session_state.finalizado:
 
-    st.session_state.etapa = -1
-    st.rerun()
+    st.session_state.finalizado = True
 
+    atualizar()
 
-# ETAPA 6 — REVELAÇÃO FINAL
-if st.session_state.etapa == -1 and st.session_state.mensagens and st.session_state.mensagens[-1] == "":
-
-    if st.session_state.mensagens[-2:-1] == ["RESPOSTA:sim"]:
-
-        escrever("\nA processar resposta...", 1.5)
-        escrever("Relacionamento atualizado com sucesso.", 1.5)
-        escrever("Estado atual: NAMORADOS!", 2)
-
-        st.session_state.etapa = 5
-        st.rerun()
-
-
-if st.session_state.etapa == 5:
+    escrever("\nA processar resposta...", 1.5)
+    escrever("Relacionamento atualizado com sucesso.", 1.5)
+    escrever("Estado atual: NAMORADOS!", 2)
 
     st.markdown("""
     <div style="text-align:center; padding:25px;">
-        <h1 style="color:#ff8fab;"></h1>
+        <h1 style="color:#ff8fab;">❤️</h1>
         <h3 style="color:white;">É OFICIAL!</h3>
+        <p style="color:#ff8fab;">
+            A tua bebé é a mulher mais feliz do mundo!
+        </p>
     </div>
     """, unsafe_allow_html=True)
