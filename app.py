@@ -315,7 +315,7 @@ if st.session_state.etapa == 4 and not st.session_state.finalizado:
     escrever("Estado atual: NAMORADOS!", 1.5)
 
     st.markdown("""
-    <div style="text-align:center; padding:15px;">
+    <div style="text-align:center; padding:5px;">
         <h1 style="color:#ff8fab;"></h1>
         <h3 style="color:white;">É OFICIAL!</h3>
         <p style="color:#ff8fab;">
