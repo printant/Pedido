@@ -153,10 +153,10 @@ if st.session_state.etapa == 0:
 
     st.session_state.etapa = -1
 
-    escrever("\nA iniciar o sistema...", 5)
-    escrever("\nA procurar...", 5)
-    escrever("\nPessoa encontrada: Édi de Ari Alves Figueiras", 2)
-    escrever("\nO sistema exige uma confirmação de identidade.", 2)
+    escrever("A iniciar o sistema...", 5)
+    escrever("A procurar...", 5)
+    escrever("Pessoa encontrada: Édi de Ari Alves Figueiras", 2)
+    escrever("O sistema exige uma confirmação de identidade.", 2)
 
     st.session_state.etapa = 1
 
