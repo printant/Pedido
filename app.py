@@ -28,6 +28,14 @@ st.markdown("""
     color: white;
     border: 1px solid #777777;
 }
+.stTextInput input::placeholder {
+    color: #00FF00 !important;
+    opacity: 1;
+}
+
+.stTextInput input {
+    caret-color: #00FF00;
+}
 </style>
 """, unsafe_allow_html=True)
 
