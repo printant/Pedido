@@ -245,21 +245,22 @@ codigo = [
 atualizar()
 
 if st.session_state.etapa == 1:
-    with entrada.container():
-
-    st.markdown(
-        '<span style="color:#00FF00; font-family:monospace;">-&gt; </span>',
-        unsafe_allow_html=True
-    )
-
-    st.text_input(
-        "Resposta",
-        key="identidade",
-        on_change=verificar_identidade,
-        placeholder="",
-        label_visibility="collapsed"
-    )
-
+    col1, col2 = st.columns([0.06, 0.94])
+    
+    with col1:
+        st.markdown(
+            '<p style="color:#00FF00; font-family:monospace;">-&gt;</p>',
+            unsafe_allow_html=True
+        )
+    
+    with col2:
+        st.text_input(
+            "Resposta",
+            key="identidade",
+            on_change=verificar_identidade,
+            placeholder="",
+            label_visibility="collapsed"
+        )
 
 # DEPOIS DE ACERTAR A PALAVRA SECRETA
 if st.session_state.etapa == 2:
@@ -308,18 +309,22 @@ atualizar()
 # CAMPO DA PERGUNTA FINAL
 if st.session_state.etapa == 3:
 
-    st.markdown(
-        '<span style="color:#00FF00; font-family:monospace;">-&gt; </span>',
-        unsafe_allow_html=True
-    )
+    col1, col2 = st.columns([0.06, 0.94])
 
-    st.text_input(
-        "Resposta",
-        key="resposta",
-        on_change=verificar_pedido,
-        placeholder="",
-        label_visibility="collapsed"
-    )
+    with col1:
+        st.markdown(
+            '<p style="color:#00FF00; font-family:monospace;">-&gt;</p>',
+            unsafe_allow_html=True
+        )
+
+    with col2:
+        st.text_input(
+            "Resposta",
+            key="resposta",
+            on_change=verificar_pedido,
+            placeholder="",
+            label_visibility="collapsed"
+        )
 
 
 # ETAPA 5 — RESPOSTA FINAL
