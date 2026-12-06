@@ -247,19 +247,18 @@ atualizar()
 if st.session_state.etapa == 1:
     with entrada.container():
 
-        st.markdown(
-            '<p style="color:white; font-family:monospace; '
-            'font-size:17px;">Completa: Juro</p>',
-            unsafe_allow_html=True
-        )
+    st.markdown(
+        '<span style="color:#00FF00; font-family:monospace;">-&gt; </span>',
+        unsafe_allow_html=True
+    )
 
-        st.text_input(
-            "Resposta",
-            key="identidade",
-            on_change=verificar_identidade,
-            placeholder="Escreve aqui e carrega Enter",
-            label_visibility="collapsed"
-        )
+    st.text_input(
+        "Resposta",
+        key="identidade",
+        on_change=verificar_identidade,
+        placeholder="",
+        label_visibility="collapsed"
+    )
 
 
 # DEPOIS DE ACERTAR A PALAVRA SECRETA
@@ -309,11 +308,17 @@ atualizar()
 # CAMPO DA PERGUNTA FINAL
 if st.session_state.etapa == 3:
 
+    st.markdown(
+        '<span style="color:#00FF00; font-family:monospace;">-&gt; </span>',
+        unsafe_allow_html=True
+    )
+
     st.text_input(
         "Resposta",
         key="resposta",
         on_change=verificar_pedido,
-        placeholder="Escreve aqui e carrega Enter"
+        placeholder="",
+        label_visibility="collapsed"
     )
 
 
