@@ -257,8 +257,13 @@ atualizar()
 if st.session_state.etapa == 1:
 
     st.markdown(
-        '<p style="color:#00FF00; font-family:monospace; '
-        'font-size:16px;">&gt;</p>',
+        '<p style="color:white; font-family:monospace; '
+        'font-size:17px;">Completa: Juro</p>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<p style="color:#00FF00; font-family:monospace;">&gt;</p>',
         unsafe_allow_html=True
     )
 
