@@ -277,7 +277,6 @@ def verificar_pedido():
 
     if resposta.lower() == "sim":
         st.session_state.etapa = 4
-        st.rerun()
     
     elif resposta.lower() == "não":
         st.session_state.mensagens.append(
@@ -309,6 +308,8 @@ if st.session_state.etapa == 3:
 if st.session_state.etapa == 4 and not st.session_state.finalizado:
 
     st.session_state.finalizado = True
+
+    atualizar()
 
     escrever("A processar resposta...", 2)
     escrever("Relacionamento atualizado com sucesso.", 1.5)
