@@ -155,14 +155,8 @@ if st.session_state.etapa == 0:
 
     escrever("\nA iniciar o sistema...", 5)
     escrever("\nA procurar...", 5)
-
-    escrever(
-        "\nPessoa encontrada: Édi de Ari Alves Figueiras", 2
-    )
-
-    escrever(
-        "\nO sistema exige uma confirmação de identidade.\n", 2
-    )
+    escrever("\nPessoa encontrada: Édi de Ari Alves Figueiras", 2)
+    escrever("\nO sistema exige uma confirmação de identidade.\n", 2)
 
     st.session_state.etapa = 1
 
@@ -283,7 +277,6 @@ def verificar_pedido():
 
     if resposta.lower() == "sim":
 
-        st.session_state.mensagens.append("")
         st.session_state.etapa = 4
 
     elif resposta.lower() == "não":
@@ -322,7 +315,7 @@ if st.session_state.etapa == 4 and not st.session_state.finalizado:
 
     atualizar()
 
-    escrever("\nA processar resposta...", 1.5)
+    escrever("A processar resposta...", 1.5)
     escrever("Relacionamento atualizado com sucesso.", 1.5)
     escrever("Estado atual: NAMORADOS!", 2)
 
