@@ -177,12 +177,12 @@ codigo = [
     'while True:',
     '    pedido = input("\\nQueres namorar comigo?\\n").strip().lower()',
     '    if pedido == "sim":',
-    '        print("\\nA tua bebé é a mulher mais feliz do mundo!\\n")',
+    '        print("\nÉ oficial!\n")',
     '        break',
     '    elif pedido == "não":',
-    '        print("O meu coração ficará à tua espera.️..")',
+    '        print("\nO meu coração fica apertado.️..\n")',
     '    else:',
-    '        print("Resposta inválida")'
+    '        print("\nResposta inválida\n")'
 ]
 
 
