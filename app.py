@@ -29,7 +29,7 @@ st.markdown("""
 }
 
 .stTextInput input {
-    background: #111111;
+    background: #000000;
     color: white;
     border: 1px solid #777777;
     caret-color: #00FF00;
