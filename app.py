@@ -184,12 +184,12 @@ codigo = [
     'while True:',
     '    pedido = input("\\nQueres namorar comigo?\\n").strip().lower()',
     '    if pedido == "sim":',
-    '        print("\nÉ oficial!\n")',
+    '        print("\\nÉ oficial!\n")',
     '        break',
     '    elif pedido == "não":',
-    '        print("\nO meu coração fica apertado.️..\n")',
+    '        print("\\nO meu coração fica apertado.️..\n")',
     '    else:',
-    '        print("\nResposta inválida\n")'
+    '        print("\\nResposta inválida\n")'
 ]
 
 
@@ -235,7 +235,7 @@ def verificar_pedido():
 
     if resposta == "sim":
         st.session_state.mensagens.append(
-            "\nÉ oficial!\n"
+            "\\nÉ oficial!\n"
         )
         st.session_state.etapa = 4
 
