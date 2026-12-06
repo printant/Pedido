@@ -131,9 +131,9 @@ def escrever(texto, espera=0):
 if st.session_state.etapa == 0:
     st.session_state.etapa = -1
 
-    escrever("\\nA iniciar o sistema...", 5
+    escrever("\nA iniciar o sistema...", 5
     )
-    escrever("\\nA procurar...", 5)
+    escrever("\nA procurar...", 5)
     escrever(
         "\nPessoa encontrada: Édi de Ari Alves Figueiras", 2
     )
@@ -163,33 +163,33 @@ def verificar_identidade():
 codigo = [
     'time.sleep(2)',
     '',
-    'print("\\nEstado atual: Existem assuntos por resolver.\n")',
+    'print("\\nEstado atual: Existem assuntos por resolver.\\n")',
     'time.sleep(2)',
     '',
-    'print("\\nA iniciar protocolo de renovação...\n")',
+    'print("\\nA iniciar protocolo de renovação...\\n")',
     'time.sleep(2)',
     '',
-    'print("\\nAVISO: Foi detetado um sentimento impossível de apagar.\n")',
+    'print("\\nAVISO: Foi detetado um sentimento impossível de apagar.\\n")',
     'time.sleep(3)',
     '',
-    'print("\\nPor isso, meu amor...\n")',
+    'print("\\nPor isso, meu amor...\\n")',
     'time.sleep(2)',
     '',
-    'print("\\nDesta vez, o QR Code é meu.\n")',
+    'print("\\nDesta vez, o QR Code é meu.\\n")',
     'time.sleep(2)',
     '',
-    'print("\\nE o pedido também.\n")',
+    'print("\\nE o pedido também.\\n")',
     'time.sleep(3)',
     '',
     'while True:',
     '    pedido = input("\\nQueres namorar comigo?\\n").strip().lower()',
     '    if pedido == "sim":',
-    '        print("\\nÉ oficial!\n")',
+    '        print("\\nÉ oficial!\\n")',
     '        break',
     '    elif pedido == "não":',
-    '        print("\\nO meu coração fica apertado.️..\n")',
+    '        print("\\nO meu coração fica apertado.️..\\n")',
     '    else:',
-    '        print("\\nResposta inválida\n")'
+    '        print("\\nResposta inválida\\n")'
 ]
 
 
