@@ -209,7 +209,7 @@ def verificar_identidade():
     else:
 
         st.session_state.mensagens.append(
-            "Resposta inválida. Tenta outra vez."
+            "Resposta inválida. Tenta outra vez.\\n"
         )
 
     st.session_state.identidade = ""
