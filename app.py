@@ -124,11 +124,7 @@ def atualizar():
     texto = "\n".join(linhas)
 
     terminal.markdown(
-        f"""
-        <div class="terminal">
-            {texto}
-        </div>
-        """,
+        f'<div class="terminal">{texto}</div>',
         unsafe_allow_html=True
     )
 
@@ -179,6 +175,7 @@ def verificar_identidade():
 
 
 # ETAPA 3 — CÓDIGO PYTHON
+
 codigo = [
     'time.sleep(2)',
     '',
@@ -213,6 +210,7 @@ codigo = [
     '    else:',
     '        print("Resposta inválida")'
 ]
+
 
 
 # MOSTRAR TERMINAL E CAMPO DE IDENTIDADE
