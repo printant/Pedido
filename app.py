@@ -120,7 +120,6 @@ def atualizar():
         unsafe_allow_html=True
     )
 
-
 def escrever(texto, espera=0):
     time.sleep(espera)
     st.session_state.mensagens.append(texto)
@@ -164,7 +163,7 @@ def verificar_identidade():
 codigo = [
     'time.sleep(2)',
     '',
-    'print("\\nEstado atual: Existem assuntos por resolver.\nn")',
+    'print("\\nEstado atual: Existem assuntos por resolver.\\n")',
     'time.sleep(2)',
     '',
     'print("\\nA iniciar protocolo de renovação...\\n")',
